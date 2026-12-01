@@ -1,0 +1,469 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T18:25:29+00:00",
+  "title": "Design System: Bakery Box PR",
+  "extensions": {
+    "colorMeta": {
+      "wall": {
+        "role": "neutral",
+        "displayName": "Cement Turquoise",
+        "canonical": "#1f7c74",
+        "oklch": "oklch(53.2% 0.084 186)",
+        "tonalRamp": [
+          "#000f0d",
+          "#002f2b",
+          "#00524b",
+          "#16756e",
+          "#469991",
+          "#79bdb5",
+          "#addcd6",
+          "#dbf5f1"
+        ]
+      },
+      "zocalo": {
+        "role": "neutral",
+        "displayName": "Zócalo Teal",
+        "canonical": "#0d5853",
+        "oklch": "oklch(41.7% 0.068 188)",
+        "tonalRamp": [
+          "#010e0d",
+          "#022d2a",
+          "#114f4b",
+          "#30736d",
+          "#579690",
+          "#84bab4",
+          "#b4dad6",
+          "#dff4f1"
+        ]
+      },
+      "board": {
+        "role": "neutral",
+        "displayName": "Lime-White",
+        "canonical": "#fbf8f1",
+        "oklch": "oklch(98.0% 0.010 87)",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#282623",
+          "#474540",
+          "#686660",
+          "#8b8983",
+          "#b0aea8",
+          "#d2d1cd",
+          "#efeeec"
+        ]
+      },
+      "red": {
+        "role": "primary",
+        "displayName": "Sign Red",
+        "canonical": "#c8301c",
+        "oklch": "oklch(54.7% 0.191 31)",
+        "tonalRamp": [
+          "#1f0000",
+          "#550000",
+          "#8a0000",
+          "#ba210c",
+          "#e3513b",
+          "#ff836d",
+          "#ffb8a8",
+          "#ffe1d8"
+        ]
+      },
+      "red-deep": {
+        "role": "secondary",
+        "displayName": "Deep Sign Red",
+        "canonical": "#a8220f",
+        "oklch": "oklch(47.7% 0.172 31)",
+        "tonalRamp": [
+          "#1e0100",
+          "#510000",
+          "#840b00",
+          "#b3301d",
+          "#dc5945",
+          "#fb8974",
+          "#ffb8a8",
+          "#ffe1d8"
+        ]
+      },
+      "yellow": {
+        "role": "primary",
+        "displayName": "Mango Yellow",
+        "canonical": "#f6c02e",
+        "oklch": "oklch(83.4% 0.160 86)",
+        "tonalRamp": [
+          "#150800",
+          "#3d1f00",
+          "#663b00",
+          "#8d5b00",
+          "#b28000",
+          "#d3a73a",
+          "#edcd87",
+          "#feedc7"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Sign Ink",
+        "canonical": "#1e140f",
+        "oklch": "oklch(20.2% 0.019 48)",
+        "tonalRamp": [
+          "#0d0a09",
+          "#2c2521",
+          "#4d423d",
+          "#70635d",
+          "#938680",
+          "#b7aba5",
+          "#d8cfcb",
+          "#f2edeb"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "#4a362a",
+        "oklch": "oklch(35.2% 0.035 52)",
+        "tonalRamp": [
+          "#0f0a07",
+          "#30231c",
+          "#534136",
+          "#776154",
+          "#9b8477",
+          "#bea99d",
+          "#ddcec5",
+          "#f5ede8"
+        ]
+      },
+      "pink": {
+        "role": "tertiary",
+        "displayName": "Bakery-Box Pink",
+        "canonical": "#f7b6c2",
+        "oklch": "oklch(83.9% 0.077 7)",
+        "tonalRamp": [
+          "#140709",
+          "#3b1b22",
+          "#64343f",
+          "#8b535f",
+          "#b17682",
+          "#d29ea7",
+          "#edc5cc",
+          "#ffe8ec"
+        ]
+      },
+      "neon-red": {
+        "role": "tertiary",
+        "displayName": "Neon Red",
+        "canonical": "#ff5468",
+        "oklch": "oklch(68.4% 0.206 18)",
+        "tonalRamp": [
+          "#200002",
+          "#570009",
+          "#8e001c",
+          "#bf0037",
+          "#e9445a",
+          "#ff7b84",
+          "#ffb7b9",
+          "#ffdfdf"
+        ]
+      },
+      "neon-blue": {
+        "role": "tertiary",
+        "displayName": "Neon Blue",
+        "canonical": "#5fd3ff",
+        "oklch": "oklch(81.7% 0.121 226)",
+        "tonalRamp": [
+          "#000e18",
+          "#002d44",
+          "#004f71",
+          "#00729a",
+          "#1197bf",
+          "#60bbdf",
+          "#9edbf6",
+          "#d4f5ff"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The shop name and the closing call; two layers (shaded Bungee fill under Bungee Inline)."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section signs in red Bungee Inline with an ink drop."
+      },
+      "headline-block": {
+        "displayName": "Headline Block",
+        "purpose": "Zócalo statement in lime-white with a 4px ink drop."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Featured product title on a board."
+      },
+      "item": {
+        "displayName": "Item",
+        "purpose": "Product names on the menu board."
+      },
+      "script": {
+        "displayName": "Script",
+        "purpose": "Yellowtail line that completes a sign; column heads on boards."
+      },
+      "neon": {
+        "displayName": "Neon",
+        "purpose": "Tilt Neon word on the live status sign only."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All reading text; 1rem on phones."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Plaque labels."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Ink status tags for placeholders and today."
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow-board",
+        "value": "0 2px 3px rgba(30, 20, 15, .18), 0 18px 40px -12px rgba(30, 20, 15, .45)",
+        "purpose": "Anything hung on the wall: boards, notes, window, snaps, neon housing."
+      },
+      {
+        "name": "shadow-plaque",
+        "value": "0 2px 2px rgba(30, 20, 15, .22), 0 10px 18px -8px rgba(30, 20, 15, .55)",
+        "purpose": "Plaques at rest."
+      },
+      {
+        "name": "shadow-plaque-hover",
+        "value": "0 3px 3px rgba(30, 20, 15, .2), 0 16px 24px -10px rgba(30, 20, 15, .6)",
+        "purpose": "Plaque lifted 2px on hover."
+      },
+      {
+        "name": "shadow-plaque-active",
+        "value": "0 1px 1px rgba(30, 20, 15, .3)",
+        "purpose": "Plaque pressed 1px."
+      },
+      {
+        "name": "board-pinstripe",
+        "value": "inset 0 0 0 10px #fbf8f1, inset 0 0 0 13px #c8301c, inset 0 0 0 16px #fbf8f1, inset 0 0 0 17px #c8301c",
+        "purpose": "Double red pinstripe painted inside every signboard (combined with shadow-board)."
+      },
+      {
+        "name": "frame-gilt-line",
+        "value": "inset 0 0 0 2px #f6c02e",
+        "purpose": "Fine yellow line inside ink photo and window frames."
+      },
+      {
+        "name": "focus-ring",
+        "value": "outline: 3px solid #1e140f; outline-offset: 3px; box-shadow: 0 0 0 7px #f6c02e",
+        "purpose": "Global keyboard focus: ink ring, yellow halo."
+      },
+      {
+        "name": "sign-block-shade",
+        "value": "text-shadow: 0.012em ink keyline + 7 stepped ink copies at 0.009em",
+        "purpose": "Display sign lettering only; smaller signs use a single 2-4px ink drop."
+      },
+      {
+        "name": "neon-glow",
+        "value": "0 0 1px #fff, 0 0 6px #ff5468, 0 0 14px #ff5468, 0 0 30px rgba(255, 84, 104, .65)",
+        "purpose": "Lit neon word only, when open."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "House easing for every transition."
+      },
+      {
+        "name": "paint-on",
+        "value": "clip-path inset wipe, 1.05s ease-out, 0.1s delay",
+        "purpose": "One-time brush-wipe reveal of the display sign at load."
+      },
+      {
+        "name": "settle",
+        "value": "opacity + 8px rise, 0.9s ease-out",
+        "purpose": "Script line settling under the sign at load."
+      },
+      {
+        "name": "board-settle",
+        "value": "translateY(26px) + 2.2x tilt to rest, 1s ease-out",
+        "purpose": "Below-fold boards dropping into place on scroll; content never hidden."
+      },
+      {
+        "name": "neon-ignite",
+        "value": "stepped opacity flicker, 1.6s steps(1, end), 0.45-0.6s delay",
+        "purpose": "Neon ignition when open."
+      },
+      {
+        "name": "plaque-lift",
+        "value": "transform/box-shadow 0.25s ease-out; press 0.06s",
+        "purpose": "Plaque hover and press."
+      },
+      {
+        "name": "dock-slide",
+        "value": "translateY(110%) to 0, 0.45s ease-out",
+        "purpose": "Phone action dock appearance."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "all of the above static",
+        "purpose": "prefers-reduced-motion: reduce disables every animation and hover lift."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "collapse",
+        "value": "960px"
+      },
+      {
+        "name": "dock",
+        "value": "760px"
+      },
+      {
+        "name": "phone",
+        "value": "560px"
+      },
+      {
+        "name": "narrow",
+        "value": "400px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Red Plaque",
+      "kind": "button",
+      "refersTo": "plaque-red",
+      "description": "Primary action (visit, directions): red painted plaque with white pinstripe.",
+      "html": "<div class=\"ds-wall\"><a class=\"ds-plaque\" href=\"#\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><circle cx=\"12\" cy=\"9.5\" r=\"2.6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"/></svg><span>Visítanos</span></a></div>",
+      "css": ".ds-wall{background:#1f7c74;padding:1.5rem;}.ds-plaque{--bg:var(--red,#c8301c);--fg:#fff;--pin:rgba(255,255,255,.55);display:inline-flex;align-items:center;gap:.65rem;min-height:3.25rem;padding:.8rem 1.4rem;background:var(--bg);color:var(--fg);border:3px solid var(--ink,#1e140f);border-radius:var(--radius,10px);outline:2px solid var(--pin);outline-offset:-8px;font:800 1.05rem/1.15 Rubik,system-ui,sans-serif;letter-spacing:.01em;text-decoration:none;box-shadow:var(--shadow-plaque,0 2px 2px rgba(30,20,15,.22),0 10px 18px -8px rgba(30,20,15,.55));transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s cubic-bezier(.16,1,.3,1);cursor:pointer}.ds-plaque:hover{transform:translateY(-2px);box-shadow:0 3px 3px rgba(30,20,15,.2),0 16px 24px -10px rgba(30,20,15,.6)}.ds-plaque:active{transform:translateY(1px);box-shadow:0 1px 1px rgba(30,20,15,.3);transition-duration:.06s}.ds-plaque:focus-visible{outline:2px solid var(--pin);outline-offset:-8px;box-shadow:0 0 0 3px #1e140f,0 0 0 7px #f6c02e}.ds-plaque svg{width:1.25em;height:1.25em}"
+    },
+    {
+      "name": "Yellow Plaque",
+      "kind": "button",
+      "refersTo": "plaque-yellow",
+      "description": "Order on DoorDash: yellow plaque with ink pinstripe.",
+      "html": "<div class=\"ds-wall\"><a class=\"ds-plaque ds-plaque--yellow\" href=\"#\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 8h14l-1.2 12H6.2L5 8Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><path d=\"M9 10V6.5a3 3 0 0 1 6 0V10\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\"/></svg><span>Ordena en DoorDash</span></a></div>",
+      "css": ".ds-wall{background:#1f7c74;padding:1.5rem;}.ds-plaque{--bg:var(--red,#c8301c);--fg:#fff;--pin:rgba(255,255,255,.55);display:inline-flex;align-items:center;gap:.65rem;min-height:3.25rem;padding:.8rem 1.4rem;background:var(--bg);color:var(--fg);border:3px solid var(--ink,#1e140f);border-radius:var(--radius,10px);outline:2px solid var(--pin);outline-offset:-8px;font:800 1.05rem/1.15 Rubik,system-ui,sans-serif;letter-spacing:.01em;text-decoration:none;box-shadow:var(--shadow-plaque,0 2px 2px rgba(30,20,15,.22),0 10px 18px -8px rgba(30,20,15,.55));transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s cubic-bezier(.16,1,.3,1);cursor:pointer}.ds-plaque:hover{transform:translateY(-2px);box-shadow:0 3px 3px rgba(30,20,15,.2),0 16px 24px -10px rgba(30,20,15,.6)}.ds-plaque:active{transform:translateY(1px);box-shadow:0 1px 1px rgba(30,20,15,.3);transition-duration:.06s}.ds-plaque:focus-visible{outline:2px solid var(--pin);outline-offset:-8px;box-shadow:0 0 0 3px #1e140f,0 0 0 7px #f6c02e}.ds-plaque svg{width:1.25em;height:1.25em}.ds-plaque--yellow{--bg:#f6c02e;--fg:#1e140f;--pin:rgba(30,20,15,.4)}"
+    },
+    {
+      "name": "White Plaque",
+      "kind": "button",
+      "refersTo": "plaque-white",
+      "description": "Tertiary action (call): lime-white plaque with red pinstripe.",
+      "html": "<div class=\"ds-wall\"><a class=\"ds-plaque ds-plaque--white\" href=\"#\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6.5 3.5h3l1.5 4-2 1.3a10 10 0 0 0 6.2 6.2l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/></svg><span>Llámanos</span></a></div>",
+      "css": ".ds-wall{background:#1f7c74;padding:1.5rem;}.ds-plaque{--bg:var(--red,#c8301c);--fg:#fff;--pin:rgba(255,255,255,.55);display:inline-flex;align-items:center;gap:.65rem;min-height:3.25rem;padding:.8rem 1.4rem;background:var(--bg);color:var(--fg);border:3px solid var(--ink,#1e140f);border-radius:var(--radius,10px);outline:2px solid var(--pin);outline-offset:-8px;font:800 1.05rem/1.15 Rubik,system-ui,sans-serif;letter-spacing:.01em;text-decoration:none;box-shadow:var(--shadow-plaque,0 2px 2px rgba(30,20,15,.22),0 10px 18px -8px rgba(30,20,15,.55));transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s cubic-bezier(.16,1,.3,1);cursor:pointer}.ds-plaque:hover{transform:translateY(-2px);box-shadow:0 3px 3px rgba(30,20,15,.2),0 16px 24px -10px rgba(30,20,15,.6)}.ds-plaque:active{transform:translateY(1px);box-shadow:0 1px 1px rgba(30,20,15,.3);transition-duration:.06s}.ds-plaque:focus-visible{outline:2px solid var(--pin);outline-offset:-8px;box-shadow:0 0 0 3px #1e140f,0 0 0 7px #f6c02e}.ds-plaque svg{width:1.25em;height:1.25em}.ds-plaque--white{--bg:#fbf8f1;--fg:#1e140f;--pin:rgba(200,48,28,.55)}"
+    },
+    {
+      "name": "Signboard",
+      "kind": "card",
+      "refersTo": "board",
+      "description": "Lime-white board hung on the wall with a double red pinstripe and a Bungee Inline sign.",
+      "html": "<div class=\"ds-wall\"><div class=\"ds-board\"><h3 class=\"ds-sign\">La vitrina</h3><p class=\"ds-script\">lo que horneamos y colamos</p></div></div>",
+      "css": ".ds-wall{background:#1f7c74;padding:1.5rem;}.ds-board{background:#fbf8f1;color:#1e140f;border-radius:8px;padding:2rem;text-align:center;box-shadow:inset 0 0 0 10px #fbf8f1,inset 0 0 0 13px #c8301c,inset 0 0 0 16px #fbf8f1,inset 0 0 0 17px #c8301c,0 2px 3px rgba(30,20,15,.18),0 18px 40px -12px rgba(30,20,15,.45)}.ds-sign{margin:0;font:400 2.4rem/1 'Bungee Inline','Bungee',sans-serif;text-transform:uppercase;color:#c8301c;text-shadow:3px 3px 0 #1e140f}.ds-script{margin:.2rem 0 0;font:400 1.8rem/1.1 Yellowtail,'Brush Script MT',cursive;color:#a8220f}"
+    },
+    {
+      "name": "Pinned Note",
+      "kind": "card",
+      "refersTo": "note",
+      "description": "Review card: tilted paper note with a red tack and script signature.",
+      "html": "<div class=\"ds-wall\"><figure class=\"ds-note\"><blockquote>Placeholder review text.</blockquote><figcaption>Vecina</figcaption></figure></div>",
+      "css": ".ds-wall{background:#1f7c74;padding:1.5rem;}.ds-note{position:relative;margin:0;max-width:18rem;background:#fbf8f1;color:#1e140f;border-radius:6px;padding:2.4rem 1.6rem 1.5rem;transform:rotate(-1.2deg);box-shadow:0 2px 3px rgba(30,20,15,.18),0 18px 40px -12px rgba(30,20,15,.45);font:400 1.1rem/1.5 Rubik,system-ui,sans-serif}.ds-note blockquote{margin:0}.ds-note::before{content:'';position:absolute;top:.8rem;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#c8301c;border:2px solid #1e140f}.ds-note figcaption{font:400 1.6rem/1 Yellowtail,cursive;color:#a8220f;margin-top:.75rem}"
+    },
+    {
+      "name": "Ink Tag",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "Honest status label for placeholders and today.",
+      "html": "<span class=\"ds-tag\">Horario de ejemplo</span>",
+      "css": ".ds-tag{display:inline-block;font:700 .66rem/1 Rubik,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;background:#1e140f;color:#f6c02e;padding:.3rem .4rem;border-radius:4px}"
+    },
+    {
+      "name": "Language Toggle",
+      "kind": "nav",
+      "refersTo": "lang-toggle",
+      "description": "ES/EN pill on lime-white; pressed side inverts to ink.",
+      "html": "<div class=\"ds-lang\" role=\"group\"><button class=\"ds-lang__btn\" aria-pressed=\"true\">ES</button><button class=\"ds-lang__btn\" aria-pressed=\"false\">EN</button></div>",
+      "css": ".ds-lang{display:inline-flex;border:3px solid #1e140f;border-radius:999px;overflow:hidden;background:#fbf8f1}.ds-lang__btn{font:700 .8rem/1 Rubik,system-ui,sans-serif;letter-spacing:.06em;color:#1e140f;background:none;border:0;padding:.5rem .7rem;min-width:2.75rem;min-height:2.25rem;cursor:pointer}.ds-lang__btn[aria-pressed=true]{background:#1e140f;color:#f6c02e}.ds-lang__btn:focus-visible{outline:none;box-shadow:inset 0 0 0 3px #f6c02e}"
+    },
+    {
+      "name": "Framed Photo",
+      "kind": "custom",
+      "refersTo": "snap",
+      "description": "Photos hang in a thick ink frame with a fine yellow inner line.",
+      "html": "<div class=\"ds-wall\"><div class=\"ds-snap\"><div class=\"ds-snap__img\"></div></div></div>",
+      "css": ".ds-wall{background:#1f7c74;padding:1.5rem;}.ds-snap{width:12rem;border:10px solid #1e140f;border-radius:12px;background:#1e140f;overflow:hidden;box-shadow:inset 0 0 0 2px #f6c02e,0 2px 3px rgba(30,20,15,.18),0 18px 40px -12px rgba(30,20,15,.45)}.ds-snap__img{aspect-ratio:4/5;background:#f7b6c2}"
+    },
+    {
+      "name": "Neon Status Sign",
+      "kind": "custom",
+      "refersTo": "neon-sign",
+      "description": "Live open/closed status; lit only when the real hours say open.",
+      "html": "<div class=\"ds-neon\" data-state=\"open\"><span class=\"ds-neon__word\">Abierto</span></div>",
+      "css": ".ds-neon{position:relative;display:inline-grid;place-items:center;min-width:16rem;padding:1.3rem 2rem 1.4rem;background:#140d0a;border-radius:16px;border:4px solid #2a1d17;box-shadow:inset 0 0 0 3px #3a2c27,0 18px 40px -12px rgba(30,20,15,.45)}.ds-neon::before{content:'';position:absolute;inset:10px;border-radius:12px;border:3px solid #bfefff;box-shadow:0 0 2px #e6f9ff,0 0 8px #5fd3ff,0 0 20px rgba(95,211,255,.55)}.ds-neon__word{font:400 3rem/1 'Tilt Neon',Rubik,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#ffe9ec;text-shadow:0 0 1px #fff,0 0 6px #ff5468,0 0 14px #ff5468,0 0 30px rgba(255,84,104,.65)}.ds-neon[data-state=closed]::before{border-color:#33474f;box-shadow:none}.ds-neon[data-state=closed] .ds-neon__word{color:#9c7a81;text-shadow:0 1px 0 rgba(255,255,255,.18),0 -1px 0 rgba(0,0,0,.6)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Painted Storefront",
+    "overview": "**Creative North Star: \"The Painted Storefront\"**\n\nThe page is a wall, not a canvas. Everything sits on a deep painted-cement turquoise ground with a faint brushed-cement grain, and every piece of content is something a sign painter or shopkeeper would hang on that wall: lime-white signboards pinstriped in red, painted plaques for actions, framed shop-window photos, pinned paper notes, and a neon tube sign that tells the truth about whether the shop is open. The language is rotulación, the hand-lettered signage of the Puerto Rican panadería, so lettering is block-cut, keylined in ink and given a solid painted block shade.\n\nDensity is generous and object-like. Each section is one hung object (a board, a band, a window) with clear air of wall around it, and the wall carries lime-white text of its own between objects. Lower sections drop to a deep teal zócalo band, the darker wainscot painted along the bottom of a storefront, with a yellow, red and ink stripe along its top edge. Motion is sparse and physical: the big sign paints on once with a brush-wipe, boards drop the last few pixels into place, and the neon flickers on only when the shop is actually open. Under reduced motion everything is static.\n\nThe system rejects the category default of a photo hero over a white card grid; product sits inside painted frames on a painted wall, never on a blank page.",
+    "keyCharacteristics": [
+      "Turquoise cement wall as the page ground; lime-white boards hung on it.",
+      "Block sign lettering with ink keyline and stepped block shade; Yellowtail script as the painter's flourish.",
+      "Painted plaque buttons with a 2px inner pinstripe inset 8px from the edge.",
+      "Thick ink frames with a fine yellow inner line around every photo.",
+      "Deep teal zócalo band with a yellow / red / ink stripe for story and closing sections.",
+      "One live neon sign as status, never as decoration."
+    ],
+    "rules": [
+      {
+        "name": "The Hung-Object Rule",
+        "body": "Text on the wall is lime-white; anything hung on the wall (board, note, window pane, toggle) carries its own ink text. Never put ink text straight on the turquoise.",
+        "section": "colors"
+      },
+      {
+        "name": "The Keyline Rule",
+        "body": "Red or yellow lettering placed on the turquoise wall always carries an ink keyline (at least 1px on all sides) plus a block shade; neither color holds legibility against the wall on its own. Yellow on the darker zócalo reads without one. On lime-white, a 2-3px ink drop is enough.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Light Rule",
+        "body": "Neon colors appear only on the live status sign, and only when it is open. Nothing else glows.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two-Layer Sign Rule",
+        "body": "The biggest lettering is always two layers in the same cell: a shaded Bungee fill and a Bungee Inline face over it. The fill layer is hidden from assistive tech; the inline layer carries the text.",
+        "section": "typography"
+      },
+      {
+        "name": "The Script Answers Rule",
+        "body": "Yellowtail appears as a full-size line that completes a sign (never smaller than 1.6rem). It is never a small tracked label stacked above a heading.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hanging Rule",
+        "body": "Shadows describe an object hanging on the wall. If it isn't hung (wall text, the zócalo band, the top bar), it has no shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** set every surface on the cement wall (`wall` plus the brushed texture) or the zócalo band; content lives on hung objects.",
+      "**Do** give red and yellow lettering on the wall an ink keyline and block shade (The Keyline Rule).",
+      "**Do** build actions as plaques: 3px ink border, 10px corners, inset pinstripe, red for visiting, yellow for ordering.",
+      "**Do** put every photo in an ink frame with the 2px yellow inner line, or a 3px ink product frame on a pastel ground.",
+      "**Do** keep motion to the one paint-on reveal, the board settle and the neon ignition, all on `cubic-bezier(.16,1,.3,1)`, and static under reduced motion.",
+      "**Do** use the drawn SVG icon set (2.2 stroke, round joins) for every icon.",
+      "**Do** label placeholder content with an ink tag until the owner's real material arrives."
+    ],
+    "donts": [
+      "**Don't** set ink text directly on the turquoise wall or lime-white text on a board (The Hung-Object Rule).",
+      "**Don't** use neon colors or glow anywhere but the live status sign (The One Light Rule).",
+      "**Don't** give boards, plaques or frames a hard offset box shadow; the hard block shade belongs to lettering.",
+      "**Don't** shrink Yellowtail into a small label above a heading; script completes a sign at 1.6rem or larger.",
+      "**Don't** fall back to a photo hero over a white card grid.",
+      "**Don't** introduce a new display face; signage is Bungee and Bungee Inline only."
+    ]
+  }
+}
