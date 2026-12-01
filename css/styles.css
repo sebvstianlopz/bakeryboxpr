@@ -36,7 +36,7 @@
 
 /* Base */
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; -webkit-text-size-adjust: 100%; scrollbar-color: var(--brown) var(--cream); }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--bar) + .5rem); -webkit-text-size-adjust: 100%; scrollbar-color: var(--brown) var(--cream); }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body {
   margin: 0;
@@ -223,7 +223,7 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px
   margin-top: clamp(3.5rem, 7vw, 6rem);
 }
 .signature__media { position: relative; justify-self: center; width: min(100%, 26rem); color: var(--cream); }
-.signature__media img { width: 100%; height: auto; filter: drop-shadow(0 26px 28px rgba(0, 0, 0, .35)); }
+.signature__media img { width: 100%; height: auto; filter: drop-shadow(0 26px 28px rgba(20, 11, 7, .4)); }
 .signature__media .tag { position: absolute; left: 50%; bottom: 6%; translate: -50% 0; }
 .signature__name { font: italic 400 clamp(2rem, 3.4vw, 3rem)/1 var(--f-serif); margin-bottom: 1.5rem; }
 .specs { display: grid; max-width: 30rem; }

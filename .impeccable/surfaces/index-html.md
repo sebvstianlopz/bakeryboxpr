@@ -25,7 +25,7 @@ OWN-WORLD:
 STORY: The visitor sees a real Trujillo Alto bakery making things from scratch, sees whether it's open right now, browses what people love by sliding, and then walks in or taps DoorDash.
 
 FIRST VIEWPORT: The hero sits inside a hairline-framed cream panel.
-- "Bakery Box" in Bodoni at about 15vw spans the frame. The hero cutout, or a drawing until it arrives, sits over the gap between the words.
+- "Bakery Box" in Bodoni at about 12.4vw spans the frame, with Bodoni-caps corner captions in the top corners ("Panadería · Repostería · Café" and "Trujillo Alto, Puerto Rico"); they are corner captions in the references' manner, not eyebrows over the headline. The hero cutout, or a drawing until it arrives, sits over the gap between the words.
 - Along the bottom: an italic caption ("Hecho desde cero, en tandas pequeñas." / TRUJILLO ALTO, PUERTO RICO) at left, the Visítanos (solid) and Ordena en DoorDash (outline) pills at centre, and the live status pill at right.
 - On mobile the words stack, and the status, both pills and the caption sit below.
 

@@ -1,295 +1,336 @@
 ---
 name: Bakery Box PR
-description: A hand-painted panadería storefront on a turquoise cement wall.
+description: An editorial patisserie page in café brown and cream, where the pastry sits on a giant Bodoni wordmark.
 colors:
-  wall: "#1f7c74"
-  zocalo: "#0d5853"
-  board: "#fbf8f1"
-  red: "#c8301c"
-  red-deep: "#a8220f"
-  yellow: "#f6c02e"
-  ink: "#1e140f"
-  ink-soft: "#4a362a"
-  pink: "#f7b6c2"
-  neon-red: "#ff5468"
-  neon-blue: "#5fd3ff"
+  brown: "#4a2b1d"
+  cream: "#f2e8d8"
+  cream-2: "#e9dcc6"
+  tan: "#d8c0a0"
+  ink: "#24160f"
+  ink-soft: "#5b4637"
+  caramel: "#c98b52"
+  caramel-light: "#e6bb8a"
+  open: "#3e8b57"
 typography:
   display:
-    fontFamily: "Bungee, Arial Black, sans-serif"
-    fontSize: "clamp(3.6rem, 10.5vw, 9rem)"
+    fontFamily: "Bodoni Moda, Didot, Bodoni 72, Georgia, serif"
+    fontSize: "clamp(4rem, 12.4vw, 13rem)"
     fontWeight: 400
-    lineHeight: 0.95
-    letterSpacing: "0.01em"
+    lineHeight: 1
+    letterSpacing: "-0.035em"
+  wordmark:
+    fontFamily: "Bodoni Moda, Didot, Bodoni 72, Georgia, serif"
+    fontSize: "clamp(4rem, 17.5vw, 19rem)"
+    fontWeight: 400
+    lineHeight: 1
+    letterSpacing: "-0.045em"
   headline:
-    fontFamily: "Bungee Inline, Bungee, sans-serif"
-    fontSize: "clamp(2.2rem, 5.6vw, 4.25rem)"
+    fontFamily: "Bodoni Moda, Didot, Bodoni 72, Georgia, serif"
+    fontSize: "clamp(2.3rem, 5vw, 4.4rem)"
     fontWeight: 400
-    lineHeight: 1
-    letterSpacing: "0.01em"
-  headline-block:
-    fontFamily: "Bungee, Arial Black, sans-serif"
-    fontSize: "clamp(2.6rem, 6.4vw, 5.25rem)"
+    lineHeight: 1.02
+    letterSpacing: "-0.02em"
+  lead:
+    fontFamily: "Bodoni Moda, Didot, Bodoni 72, Georgia, serif"
+    fontSize: "clamp(1.9rem, 4.1vw, 3.6rem)"
     fontWeight: 400
-    lineHeight: 0.95
-  title:
-    fontFamily: "Bungee, Arial Black, sans-serif"
-    fontSize: "clamp(1.9rem, 3.6vw, 2.9rem)"
+    lineHeight: 1.14
+    letterSpacing: "-0.015em"
+  title-italic:
+    fontFamily: "Bodoni Moda, Didot, Bodoni 72, Georgia, serif"
+    fontSize: "clamp(1.25rem, 1.7vw, 1.55rem)"
     fontWeight: 400
-    lineHeight: 1
-  item:
-    fontFamily: "Bungee, Arial Black, sans-serif"
-    fontSize: "1.02rem"
-    fontWeight: 400
-    lineHeight: 1.15
-    letterSpacing: "0.01em"
-  script:
-    fontFamily: "Yellowtail, Brush Script MT, cursive"
-    fontSize: "clamp(1.6rem, 3.4vw, 2.4rem)"
-    fontWeight: 400
-    lineHeight: 1.1
-  neon:
-    fontFamily: "Tilt Neon, Rubik, sans-serif"
-    fontSize: "clamp(2.4rem, 4.8vw, 3.4rem)"
-    fontWeight: 400
-    lineHeight: 1
-    letterSpacing: "0.08em"
+    lineHeight: 1.38
   body:
-    fontFamily: "Rubik, system-ui, sans-serif"
+    fontFamily: "Hanken Grotesk, system-ui, sans-serif"
     fontSize: "1.0625rem"
     fontWeight: 400
-    lineHeight: 1.55
-  button:
-    fontFamily: "Rubik, system-ui, sans-serif"
-    fontSize: "1.05rem"
-    fontWeight: 800
-    lineHeight: 1.15
-    letterSpacing: "0.01em"
+    lineHeight: 1.6
   label:
-    fontFamily: "Rubik, system-ui, sans-serif"
-    fontSize: "0.62rem"
-    fontWeight: 700
-    lineHeight: 1
-    letterSpacing: "0.08em"
-rounded:
-  tag: "4px"
-  note: "6px"
-  board: "8px"
-  plaque: "10px"
-  snap: "12px"
-  window: "14px"
-  neon: "16px"
-  pill: "999px"
-spacing:
-  gutter: "clamp(1rem, 4vw, 3rem)"
-  max: "76rem"
-  board-pad: "clamp(1.75rem, 4.5vw, 3.75rem)"
-  section: "clamp(4rem, 8vw, 7rem)"
-  plaque-gap: "0.8rem"
-components:
-  plaque-red:
-    backgroundColor: "{colors.red}"
-    textColor: "#ffffff"
-    typography: "{typography.button}"
-    rounded: "{rounded.plaque}"
-    padding: "0.8rem 1.4rem"
-    height: "3.25rem"
-  plaque-yellow:
-    backgroundColor: "{colors.yellow}"
-    textColor: "{colors.ink}"
-    typography: "{typography.button}"
-    rounded: "{rounded.plaque}"
-    padding: "0.8rem 1.4rem"
-    height: "3.25rem"
-  plaque-white:
-    backgroundColor: "{colors.board}"
-    textColor: "{colors.ink}"
-    typography: "{typography.button}"
-    rounded: "{rounded.plaque}"
-    padding: "0.8rem 1.4rem"
-    height: "3.25rem"
-  plaque-sm:
-    rounded: "{rounded.plaque}"
-    padding: "0.45rem 0.9rem"
-    height: "2.5rem"
-  board:
-    backgroundColor: "{colors.board}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.board}"
-    padding: "{spacing.board-pad}"
-  note:
-    backgroundColor: "{colors.board}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.note}"
-    padding: "2.4rem 1.6rem 1.5rem"
+    fontFamily: "Bodoni Moda, Didot, Bodoni 72, Georgia, serif"
+    fontSize: "0.76rem"
+    fontWeight: 600
+    lineHeight: 1.4
+    letterSpacing: "0.14em"
+  button:
+    fontFamily: "Hanken Grotesk, system-ui, sans-serif"
+    fontSize: "0.97rem"
+    fontWeight: 600
+    lineHeight: 1.1
+    letterSpacing: "0.01em"
   tag:
+    fontFamily: "Hanken Grotesk, system-ui, sans-serif"
+    fontSize: "0.64rem"
+    fontWeight: 600
+    lineHeight: 1
+    letterSpacing: "0.1em"
+rounded:
+  card: "22px"
+  pill: "999px"
+  focus: "4px"
+  frame: "0px"
+spacing:
+  gutter: "clamp(1rem, 4vw, 3.5rem)"
+  max: "80rem"
+  band: "clamp(5rem, 10vw, 8.5rem)"
+  rail-gap: "24px"
+  bar: "5.75rem"
+components:
+  button-primary:
+    backgroundColor: "{colors.brown}"
+    textColor: "{colors.cream}"
+    typography: "{typography.button}"
+    rounded: "{rounded.pill}"
+    padding: "0.8rem 1.45rem"
+    height: "3rem"
+  button-primary-hover:
     backgroundColor: "{colors.ink}"
-    textColor: "{colors.yellow}"
-    typography: "{typography.label}"
-    rounded: "{rounded.tag}"
-    padding: "0.3rem 0.4rem"
-  lang-toggle:
-    backgroundColor: "{colors.board}"
+  button-outline:
+    textColor: "{colors.brown}"
+    typography: "{typography.button}"
+    rounded: "{rounded.pill}"
+    padding: "0.8rem 1.45rem"
+    height: "3rem"
+  button-outline-hover:
+    backgroundColor: "{colors.brown}"
+    textColor: "{colors.cream}"
+  button-cream:
+    backgroundColor: "{colors.cream}"
+    textColor: "{colors.brown}"
+    typography: "{typography.button}"
+    rounded: "{rounded.pill}"
+    padding: "0.8rem 1.45rem"
+    height: "3rem"
+  button-outline-cream:
+    textColor: "{colors.cream}"
+    typography: "{typography.button}"
+    rounded: "{rounded.pill}"
+    padding: "0.8rem 1.45rem"
+    height: "3rem"
+  button-outline-cream-hover:
+    backgroundColor: "{colors.cream}"
+    textColor: "{colors.brown}"
+  button-caramel:
+    backgroundColor: "{colors.caramel}"
+    textColor: "{colors.ink}"
+    typography: "{typography.button}"
+    rounded: "{rounded.pill}"
+    padding: "0.8rem 1.45rem"
+    height: "3rem"
+  button-sm:
+    rounded: "{rounded.pill}"
+    padding: "0.5rem 1.1rem"
+    height: "2.5rem"
+  button-round:
     textColor: "{colors.ink}"
     rounded: "{rounded.pill}"
-    padding: "0.5rem 0.7rem"
-  lang-toggle-active:
+    size: "3rem"
+  button-round-hover:
     backgroundColor: "{colors.ink}"
-    textColor: "{colors.yellow}"
-  neon-sign:
-    backgroundColor: "#140d0a"
-    textColor: "#ffe9ec"
-    typography: "{typography.neon}"
-    rounded: "{rounded.neon}"
-    padding: "1.3rem 2rem 1.4rem"
+    textColor: "{colors.cream}"
+  chip:
+    rounded: "{rounded.pill}"
+    padding: "0.45rem 1.05rem"
+    height: "2.5rem"
+  chip-filter-active:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.cream}"
+    rounded: "{rounded.pill}"
+  tag:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.cream}"
+    typography: "{typography.tag}"
+    rounded: "{rounded.pill}"
+    padding: "0.35rem 0.55rem"
+  tag-onbrown:
+    backgroundColor: "{colors.cream}"
+    textColor: "{colors.brown}"
+    typography: "{typography.tag}"
+    rounded: "{rounded.pill}"
+    padding: "0.35rem 0.55rem"
+  card-media:
+    backgroundColor: "{colors.cream-2}"
+    textColor: "{colors.brown}"
+    rounded: "{rounded.card}"
+  card-name:
+    textColor: "{colors.ink}"
+    rounded: "{rounded.pill}"
+    padding: "0.32rem 1rem"
+  logo-box:
+    textColor: "{colors.ink}"
+    rounded: "{rounded.frame}"
+    padding: "0.55rem 0.6rem 0.5rem"
+    width: "4.3rem"
+  drag-cursor:
+    backgroundColor: "{colors.caramel}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.pill}"
+    size: "5.5rem"
 ---
 
 # Design System: Bakery Box PR
 
 ## Overview
 
-**Creative North Star: "The Painted Storefront"**
+**Creative North Star: "The Pastry on the Wordmark"**
 
-The page is a wall, not a canvas. Everything sits on a deep painted-cement turquoise ground with a faint brushed-cement grain, and every piece of content is something a sign painter or shopkeeper would hang on that wall: lime-white signboards pinstriped in red, painted plaques for actions, framed shop-window photos, pinned paper notes, and a neon tube sign that tells the truth about whether the shop is open. The language is rotulación, the hand-lettered signage of the Puerto Rican panadería, so lettering is block-cut, keylined in ink and given a solid painted block shade.
+The page reads like a patisserie's printed lookbook. The name "Bakery Box", set huge in high-contrast Bodoni, is the stage, and one pastry is set down on it, overlapping the letters the way a cutout photograph overlaps a magazine headline. Everything else stays out of the pastry's way: two committed field colours (café brown and cream) laid as full-width bands, hairline rules instead of boxes, pill-shaped controls, and a single caramel garnish.
 
-Density is generous and object-like. Each section is one hung object (a board, a band, a window) with clear air of wall around it, and the wall carries lime-white text of its own between objects. Lower sections drop to a deep teal zócalo band, the darker wainscot painted along the bottom of a storefront, with a yellow, red and ink stripe along its top edge. Motion is sparse and physical: the big sign paints on once with a brush-wipe, boards drop the last few pixels into place, and the neon flickers on only when the shop is actually open. Under reduced motion everything is static.
+The density is calm and editorial. Each band carries one idea led by one product or one headline, with generous vertical padding and centred or two-column compositions inside an 80rem measure. Type does the structural work; there is no card grid of icons and no scattered decoration. The owner's logo (type-only "Bakery / Box" in a thin square frame) is the one geometric motif, and it repeats at page scale as the hairline frame around the hero.
 
-The system rejects the category default of a photo hero over a white card grid; product sits inside painted frames on a painted wall, never on a blank page.
+Imagery is food-first. Until the owner's cutout PNGs and photos arrive, monoline pastry drawings stand in, always carrying a small "sample / photo pending" tag so a placeholder is never mistaken for the real product.
 
 **Key Characteristics:**
-- Turquoise cement wall as the page ground; lime-white boards hung on it.
-- Block sign lettering with ink keyline and stepped block shade; Yellowtail script as the painter's flourish.
-- Painted plaque buttons with a 2px inner pinstripe inset 8px from the edge.
-- Thick ink frames with a fine yellow inner line around every photo.
-- Deep teal zócalo band with a yellow / red / ink stripe for story and closing sections.
-- One live neon sign as status, never as decoration.
+- Café brown and cream as full-width bands; espresso ink for text on cream.
+- Bodoni Moda for everything that speaks (wordmark, headlines, labels, hours); Hanken Grotesk for everything that explains or acts (body, buttons, tags).
+- One italic accent phrase per headline.
+- The logo's hairline square as the hero frame; 22px rounded photo cards; 999px pills for every control and label.
+- Shadows belong to pastries only: drop shadows under cutouts and a light plinth under product drawings.
+- Caramel is a garnish: drag cursor, rotating badge, phone-dock order pill.
 
 ## Colors
 
-A sign painter's limited kit: one wall color and its darker wainscot, one lime-white, sign red, mango yellow and a warm near-black ink, with neon reserved for the one lit sign.
+A two-colour café palette (roasted brown and warm cream) with espresso ink, a caramel garnish and one functional green.
 
 ### Primary
-- **Sign Red** (`red`): the lettering color of headings on boards and the wall, the primary action plaque, board pinstripes and the paper-note tack. On the wall it never stands alone: it always carries a full ink keyline.
-- **Mango Yellow** (`yellow`): the fill of the big block sign, the secondary (order) plaque, script on the wall and zócalo, the top stripe of the zócalo, the today row in the hours table, selection and the outer focus halo.
+- **Café Brown** (`brown`): the field colour. Every brown band (statement, boxes, visit, footer), the phone dock, solid pills, the selection highlight and the scrollbar thumb. Pastry drawings on cream take this colour.
 
 ### Secondary
-- **Deep Sign Red** (`red-deep`): script and small emphatic text on lime-white (review signatures, closed days, board script) where plain red would be too light for small sizes.
+- **Caramel** (`caramel`): the garnish. Only the "Desliza" drag cursor, the rotating badge disc and the phone dock's order pill. Ink text sits on it; it is never used as text on cream.
+- **Caramel Cream** (`caramel-light`): the accent ink on brown. Italic accent words inside headlines on brown bands, today's row in the hours table, and the "today" micro-chip behind brown text.
 
 ### Tertiary
-- **Bakery-Box Pink** (`pink`): the shop-window display ground and the featured box frame. A pastry-box pink, used only inside frames, never as a surface on the wall.
-- **Neon Red** (`neon-red`) and **Neon Blue** (`neon-blue`): glow only, on the neon sign when lit. They are light, not paint.
+- **Open Green** (`open`): status only. The filled dot of the live "open now" pill and its breathing ring. Nothing decorative is ever green.
 
 ### Neutral
-- **Cement Turquoise** (`wall`): the page ground, also the browser theme color. Always under the brushed-cement texture.
-- **Zócalo Teal** (`zocalo`): the darker band for the story and closing sections, and the empty-photo placeholder text.
-- **Lime-White** (`board`): signboards, paper notes, the language toggle and the white plaque; also body text painted straight on the wall.
-- **Sign Ink** (`ink`): text on boards, every outline and keyline, frames, block shades, the top bar rule, tags and the footer.
-- **Soft Ink** (`ink-soft`): secondary copy on boards (item descriptions, board footnotes).
+- **Cream** (`cream`): the ground. Page background, cream bands, the hero panel, text on brown, cream pills, the tag fill on brown.
+- **Studio Cream** (`cream-2`): top of the studio-backdrop gradient behind product drawings and photo placeholders.
+- **Studio Tan** (`tan`): bottom of that backdrop gradient; the floor the pastry stands on.
+- **Espresso Ink** (`ink`): body and headline text on cream, the logo frame, the round arrow buttons, active filter chips, tags on cream, and the hover state of solid pills.
+- **Soft Espresso** (`ink-soft`): secondary text on cream: card descriptions, notes, reviewer credits, status detail line.
+
+Hairlines and translucent text are alpha steps of ink on cream and of cream on brown, never new hues: ink at .14 (top bar rule), .35 (section and quote rules), .5 to .55 (status pill border, hero frame); cream at .16 (hours rows), .3 (column and spec rules), .55 to .92 (secondary text and borders on brown).
 
 ### Named Rules
-**The Hung-Object Rule.** Text on the wall is lime-white; anything hung on the wall (board, note, window pane, toggle) carries its own ink text. Never put ink text straight on the turquoise.
+**The Two-Band Rule.** The page has exactly two field colours, café brown and cream, each laid full-width edge to edge. No third background colour, no tinted panels inside a band. Adjacent bands of the same colour are allowed only when a hairline or a clear change of content separates them.
 
-**The Keyline Rule.** Red or yellow lettering placed on the turquoise wall always carries an ink keyline (at least 1px on all sides) plus a block shade; neither color holds legibility against the wall on its own. Yellow on the darker zócalo reads without one. On lime-white, a 2-3px ink drop is enough.
+**The Caramel Garnish Rule.** Caramel appears on at most three kinds of object: the drag cursor, the rotating badge, and the dock's order pill. Caramel Cream is the only accent text colour and it lives on brown. Caramel is never text on cream.
 
-**The One Light Rule.** Neon colors appear only on the live status sign, and only when it is open. Nothing else glows.
+**The Green Means Open Rule.** Green is reserved for the open-now status dot. If something is green, the shop is open.
 
 ## Typography
 
-**Display Font:** Bungee (with Arial Black), layered with Bungee Inline
-**Body Font:** Rubik (variable, 300-900, with system-ui)
-**Script Font:** Yellowtail (with Brush Script MT)
-**Status Font:** Tilt Neon, for the neon sign only
+**Display Font:** Bodoni Moda (with Didot, Bodoni 72, Georgia), self-hosted variable, roman and italic
+**Body Font:** Hanken Grotesk (with system-ui), self-hosted variable
 
-**Character:** Bungee is the block-cut signage alphabet; Yellowtail is the painter's swash running across or beneath it; Rubik is the sturdy, rounded reading voice that sits comfortably next to both. All signage is set in caps; Rubik carries every sentence.
+**Character:** A Didone with hairline serifs and fat stems carries the brand voice, echoing the owner's logo; a quiet, open grotesque handles reading and action so the serif never has to work small.
 
 ### Hierarchy
-- **Display** (Bungee 400 layered under Bungee Inline, `display`): the shop name and the closing call. Two stacked layers in one grid cell: a yellow Bungee fill with ink keyline and a 7-step block shade, and a red Bungee Inline layer on top. Phone: up to 21vw, capped at 6.5ch.
-- **Headline** (Bungee Inline 400, `headline`): section signs ("La vitrina", reviews, visit) in red with a 3px ink drop; on the wall, add the full keyline.
-- **Headline Block** (Bungee 400, `headline-block`): the zócalo statement in lime-white with a 4px ink drop.
-- **Title** (Bungee 400, `title`): the featured product on a board, red with a 2px ink drop.
-- **Item** (Bungee 400, `item`): product names on the menu board, ink, uppercase.
-- **Script** (Yellowtail 400, `script`): the line that answers a sign, set beneath or across it, and column heads on boards (up to 2.6rem). Deep red on boards; yellow on the zócalo, and yellow with a full ink keyline on the wall.
-- **Body** (Rubik 400, `body`): 1rem on phones. Ledes run 1.05-1.35rem, capped at 34-44ch.
-- **Button** (Rubik 800, `button`): plaque labels, with an optional Rubik 500 0.82rem sub-line.
-- **Label** (Rubik 700, `label`, uppercase): ink tags that mark placeholders and "today"; 0.62-0.7rem.
+- **Display** (400, clamp(4rem, 12.4vw, 13rem), 1, -0.035em): the hero "Bakery Box" only, one word per line on phones (up to 23vw).
+- **Wordmark** (400, clamp(4rem, 17.5vw, 19rem), 1, -0.045em): the footer's closing wordmark, edge to edge on brown.
+- **Headline** (400, clamp(2.3rem, 5vw, 4.4rem), 1.02, -0.02em): section titles, balanced, with one italic accent phrase.
+- **Lead** (400, clamp(1.9rem, 4.1vw, 3.6rem), 1.14): the brown statement line, centred, 24ch.
+- **Italic Title** (italic 400, clamp(1.25rem, 1.7vw, 1.55rem), 1.38): review quotes; the same italic voice at 1.05 to 3rem carries the hero caption, the signature product name, the story pull quote and photo labels.
+- **Body** (400, 1.0625rem, 1.6): reading text, Hanken; secondary copy at .95rem/1.45 in Soft Espresso; lead paragraphs at 1.15rem; measures of 24 to 38ch.
+- **Label** (Bodoni 600, .74 to .78rem, .14em, uppercase): names of data only, never a line above a headline: spec terms, visit column headings, product name pills, hours. Hours set in Bodoni with lining tabular figures.
+- **Button** (Hanken 600, .97rem, .01em; .9rem small): every pill.
+- **Tag** (Hanken 600, .62 to .64rem, .1em, uppercase): placeholder and status micro-labels in pills.
 
 ### Named Rules
-**The Two-Layer Sign Rule.** The biggest lettering is always two layers in the same cell: a shaded Bungee fill and a Bungee Inline face over it. The fill layer is hidden from assistive tech; the inline layer carries the text.
+**The Italic Accent Rule.** A headline carries at most one italic phrase, set in `<em>`: Caramel Cream on brown, ink on cream. The italic is the emphasis; never add bold or underline to it.
 
-**The Script Answers Rule.** Yellowtail appears as a full-size line that completes a sign (never smaller than 1.6rem). It is never a small tracked label stacked above a heading.
+**The Two Voices Rule.** Bodoni speaks (names, headlines, labels, figures); Hanken explains and acts (paragraphs, buttons, tags, chips). A button is never set in Bodoni, a headline never in Hanken.
 
 ## Layout
 
-Single column of hung objects on a centered 76rem maximum with a fluid gutter (`gutter`). Sections breathe on a `section` rhythm (4-7rem). The first viewport is a centered sign band, then a two-column storefront row (window 1.35fr, counter 1fr). The menu board splits into three columns separated by 2px dashed ink rules at 35% opacity; the feature row and the story use asymmetric two-column grids (0.9/1.1 and 1.1/1).
+A single column of full-width bands. Each band pads clamp(5rem, 10vw, 8.5rem) vertically and the side gutter (clamp(1rem, 4vw, 3.5rem)); its content sits in an 80rem measure, centred. Inside bands, compositions are centred statements, or two equal or 1.15:1 columns (signature product, boxes) that collapse to one column below 1024px. Reviews and visit columns run three-up, then two (visit), then one below 760px.
 
-Breakpoints step at 960px (all grids collapse to one column, the counter moves above the window and centers, the top nav hides), 760px (a fixed ink dock with the two primary plaques slides up from the bottom, topped by a 3px yellow rule), 560px (body drops to 1rem, the wordmark name hides, hero actions stack full width) and 400px (board padding tightens, the "today" tag becomes screen-reader only). The top bar is sticky, 92% wall color with a 6px blur and a 3px ink bottom rule.
+The hero is a framed panel under a sticky cream top bar (5.75rem, 5rem on phones): it fills the viewport height minus the bar (32 to 56rem), with the wordmark and pastry centred and a three-part foot row (caption, two pills, live status). On phones the frame grows to content, the words stack with the pastry between them, and the foot stacks centrally with full-width pills.
+
+The product rail breaks out of the measure to the viewport edge, scroll-snaps cards of clamp(15rem, 23vw, 19.5rem) (72vw on phones) with a 24px gap, and pads its start to align with the measure. Below 760px the top nav hides and a brown dock with two pills slides up from the bottom.
+
+Breakpoints: 1024px, 760px, 400px.
+
+### Named Rules
+**The Hairline Frame Rule.** The logo's square frame is the only box in the system: 1.5px ink around the logo, 1px ink at .55 around the hero. Elsewhere, structure is drawn with single 1px hairlines (rules, column dividers, row lines), never with filled boxes or borders on all sides.
 
 ## Elevation & Depth
 
-Depth is physical: objects hang on a wall and cast a soft, two-part shadow (a tight contact shadow plus a long diffuse drop), tinted with the ink color rather than black. Lettering gets its own depth from hard painted block shades, which are a painting technique, not a light effect. Boards, plaques and frames never use hard offset box shadows.
+UI is flat: bands, pills, cards and the top bar have no shadows (the bar is cream at .94 over content with a hairline bottom rule). Depth exists only for food, so a pastry looks set down on the page.
 
 ### Shadow Vocabulary
-- **Board shadow** (`box-shadow: 0 2px 3px rgba(30,20,15,.18), 0 18px 40px -12px rgba(30,20,15,.45)`): boards, notes, the window, photo frames, the neon housing.
-- **Plaque shadow** (`box-shadow: 0 2px 2px rgba(30,20,15,.22), 0 10px 18px -8px rgba(30,20,15,.55)`): plaques at rest; lifts on hover and flattens to a 1px contact shadow when pressed.
-- **Block shade** (`text-shadow` stepped ink copies at 0.009em each, 7 steps, over a 0.012em keyline): the display sign. Smaller signs use a single 2-4px ink drop.
+- **Hero cutout** (`filter: drop-shadow(0 28px 30px rgba(36, 22, 15, .28))`): the hero pastry floating over the wordmark.
+- **Signature cutout** (`filter: drop-shadow(0 26px 28px rgba(0, 0, 0, .35))`): the featured product on brown.
+- **Card cutout** (`filter: drop-shadow(0 8px 8px rgba(36, 22, 15, .22))`): product cutouts on the studio backdrop.
+- **Plinth** (`box-shadow: 0 1px 0 rgba(36, 22, 15, .25), 0 14px 18px -8px rgba(36, 22, 15, .4)`): the light elliptical stand under each product.
 
 ### Named Rules
-**The Hanging Rule.** Shadows describe an object hanging on the wall. If it isn't hung (wall text, the zócalo band, the top bar), it has no shadow.
+**The Cutout Shadow Rule.** Shadows belong to pastries and their plinths. No control, card frame or band ever casts one.
 
 ## Shapes
 
-Slightly softened painted rectangles: 4px tags, 6px notes, 8px boards and frames, 10px plaques, 12-16px for the heavy window, photo snaps and neon housing. The only full pill is the language toggle. Borders are ink and heavy (3px on plaques, frames and the toggle; 10-14px on the window and photo snaps). Boards carry their pinstripe as stacked inset shadows: lime-white 10px, red 3px, lime-white 3px, red 1px. Recurring silhouettes: the double-rule bars flanking the place line, the painted flourish under the name, the round red tack on notes, the tilted note (-1.2 to 0.9 degrees).
+Three shapes, each with one job. Photo and product cards round to 22px and clip their image. Every control and every label is a full pill (999px) or a circle (arrow buttons, drag cursor, status dot, badge). Frames (logo, hero) are square with hairline borders and no radius. Monoline pastry drawings (2.6px stroke, round caps) are applied as masks so they take the colour of their surroundings: brown on cream, cream on brown.
+
+### Named Rules
+**The Pill, Card or Frame Rule.** If you can press it or it labels something, it is a pill. If it holds a photo, it is a 22px card. If it frames the brand, it is a square hairline. Nothing else gets a radius.
 
 ## Components
 
-### Buttons (Plaques)
-Painted wooden plaques: confident, tactile, a little raised off the wall.
-- **Shape:** gently rounded rectangle (`plaque`), 3px ink border, minimum 3.25rem tall (2.5rem small).
-- **Pinstripe:** a 2px inner line drawn as an outline inset 8px (6px small): translucent white on red, translucent ink on yellow, translucent red on lime-white.
-- **Red (primary, visit):** red ground, white Rubik 800 label, optional sub-line. **Yellow (order on DoorDash):** yellow ground, ink label. **White (call):** lime-white ground, ink label.
-- **Hover / Active:** lifts 2px with a deeper shadow on the house ease (`cubic-bezier(.16,1,.3,1)`, 0.25s); presses down 1px with a flat contact shadow in 0.06s. No hover lift under reduced motion.
-- **Focus:** pinstripe stays; a 3px ink ring with a 7px yellow halo outside it.
-- Leading drawn icon (24px viewBox, 2.2 stroke, round joins) at 1.25em.
+### Buttons
+Soft, confident pills that invert on hover.
+- **Shape:** full pill (999px), minimum 3rem tall (2.5rem small), 1.5px border slot, icon plus label with a .55rem gap.
+- **Solid:** Café Brown with cream text (.8rem 1.45rem); hover deepens to Espresso Ink.
+- **Outline:** brown border and text on cream; hover fills brown with cream text.
+- **On brown:** cream fill with brown text (hover lightens slightly), or cream outline at .7 that fills cream on hover.
+- **Caramel:** caramel fill with ink text, used only for the dock's order pill.
+- **Motion:** colour transitions .25s on the house ease-out; press scales to .97 in .08s.
+- **Round arrows:** 3rem circles with a 1px ink border that fill ink on hover and fade to .3 when disabled.
 
-### Cards / Containers (Boards and Notes)
-- **Board:** lime-white, 8px corners, the double red pinstripe, board shadow, fluid padding (`board-pad`). Ink text. Heads center a Bungee Inline sign over a deep-red script line.
-- **Note:** lime-white paper, 6px corners, board shadow, a red tack with an ink rim at top center, rotated by a small per-item tilt. Quote in Rubik 1.1rem, signature in Yellowtail deep red.
-- Below-the-fold boards settle in on scroll: armed 26px low with double tilt, dropping into place over 1s. Content is never hidden.
+### Chips
+- **Style:** 1px currentColor border, transparent, Hanken 500 .9rem, 2.5rem tall pill. Used for menu filters and footer links.
+- **State:** active filter fills ink with cream text; hover on inactive tints ink at .07.
 
-### Frames
-- **Shop window and photo snaps:** ink frame 10-14px thick with a 2px yellow inner line, board shadow, a diagonal glass reflection on the window pane. Gilt lettering (yellow script, lime-white tracked Bungee, both ink-keylined) can be painted over the window glass.
-- **Product frame:** 3px ink border, 8px corners, square, on a pastel ground that rotates through mint (#e3f1ee), cream (#fde9c3) and pink (#fbdbe1); the feature frame is 4px on pink.
-- **Empty photo:** lime-white with a dashed zócalo border and a drawn camera icon, labelled as a placeholder.
+### Tags
+- **Style:** tiny uppercase Hanken pills: ink with cream text on cream, cream with brown text on brown. They mark placeholders ("Foto pendiente", "Ejemplo", "Horario de ejemplo") and sit at a card's top-left corner (12 to 14px inset).
 
-### Chips (Tags)
-- **Style:** ink ground, yellow uppercase Rubik 700 label, 4px corners. Pinned to a frame corner or inline beside a heading.
-- **Use:** only for honest status: placeholders ("Ejemplo", "Horario de ejemplo") and the "today" marker in the hours table.
+### Cards / Containers
+- **Corner Style:** 22px, clipped.
+- **Background:** studio backdrop gradient from Studio Cream to Studio Tan (4:5 product and story photos), cream for the 4:3 box photo.
+- **Shadow Strategy:** none on the card; a plinth and drop shadow on the pastry inside (see Elevation & Depth).
+- **Below the image:** a centred outlined name pill (Bodoni label, ink hairline) and a short Soft Espresso description.
 
 ### Navigation
-- **Top bar:** sticky, translucent wall, 3px ink rule. Wordmark is a red BB box with a yellow pinstripe and a Bungee name with a yellow "PR" plate. Rubik 700 links underline with a 3px yellow bar on hover. A small yellow order plaque sits at the far right.
-- **Language toggle:** lime-white pill with a 3px ink border; the pressed side inverts to ink with yellow text.
-- **Phone dock:** below 760px, an ink bar with the red and yellow plaques side by side.
+- **Top bar:** sticky, cream at .94 with an ink hairline, three columns: logo box, centred text links (Hanken 500 .95rem, a 1px underline grows from left on hover), and the ES/EN toggle plus a small solid order pill.
+- **Language toggle:** an ink-outlined pill with two 2.75rem round buttons; the pressed one fills ink.
+- **Mobile:** links hide; the brown dock (cream "Visítanos" pill, caramel order pill) slides up once the hero leaves view.
 
-### Hours Table
-Tabular-figure rows with 1px dashed ink rules at 30%; times right-aligned. Today's row fills yellow at weight 800 with an ink "today" tag; closed days set in deep red. A status line below pairs a red (closed) or green (open) dot with the live status text.
+### Status Pill
+Hairline pill (ink at .5; cream at .55 on brown) with a dot, a bold word ("Abierto ahora") and a softer detail line. The dot is an outlined ring when closed and fills Open Green with a slow 2.4s breathing ring when open.
 
-### Neon Status Sign (signature)
-A near-black board (#140d0a, 16px corners, 4px brown rim) with four metal standoffs, a blue frame tube and a transformer wire running off the bottom. The word is set in Tilt Neon caps. Unlit, the tube reads as dusty pink glass (#9c7a81), still legible. When the real hours say open, the blue frame and the red word ignite with a stepped 1.6s flicker and hold a layered glow in neon red and neon blue. It is a live region; the reading of status comes from the text, not the glow.
+### Rotating Badge
+A caramel disc (clamp(7.5rem, 11vw, 9.75rem)) pinned off the corner of the box photo, with uppercase Hanken text circling it on a 26s linear spin and the logo's square and "Bakery / Box" in Bodoni at its centre. Static under reduced motion.
+
+### Drag Cursor
+Over the product rail a 5.5rem caramel circle reading "Desliza" replaces the pointer, scales in from .6 and squeezes to .82 while pressed.
+
+### Hero Stage
+The wordmark with the pastry placed over the gap between its two words (measured at runtime). On scroll the pastry rises faster than the letters (0.22 against 0.08 of scroll) with a slight counter-clockwise tilt; on load the words rise .18em and the pastry is set down from a 3° tilt. All of it is static under reduced motion.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** set every surface on the cement wall (`wall` plus the brushed texture) or the zócalo band; content lives on hung objects.
-- **Do** give red and yellow lettering on the wall an ink keyline and block shade (The Keyline Rule).
-- **Do** build actions as plaques: 3px ink border, 10px corners, inset pinstripe, red for visiting, yellow for ordering.
-- **Do** put every photo in an ink frame with the 2px yellow inner line, or a 3px ink product frame on a pastel ground.
-- **Do** keep motion to the one paint-on reveal, the board settle and the neon ignition, all on `cubic-bezier(.16,1,.3,1)`, and static under reduced motion.
-- **Do** use the drawn SVG icon set (2.2 stroke, round joins) for every icon.
-- **Do** label placeholder content with an ink tag until the owner's real material arrives.
+- **Do** lay every section as a full-width brown or cream band, padded clamp(5rem, 10vw, 8.5rem), content inside 80rem.
+- **Do** give each headline one italic accent phrase: Caramel Cream on brown, ink on cream.
+- **Do** make every control and label a 999px pill and every photo a 22px clipped card.
+- **Do** draw structure with 1px hairlines in ink or cream alpha, never with boxed panels.
+- **Do** put drop shadows only under pastries and their plinths.
+- **Do** tag every placeholder drawing or sample datum with a pill tag until the owner's real asset replaces it.
+- **Do** use the house ease (cubic-bezier(.16, 1, .3, 1)) and keep every animation still under reduced motion.
 
 ### Don't:
-- **Don't** set ink text directly on the turquoise wall or lime-white text on a board (The Hung-Object Rule).
-- **Don't** use neon colors or glow anywhere but the live status sign (The One Light Rule).
-- **Don't** give boards, plaques or frames a hard offset box shadow; the hard block shade belongs to lettering.
-- **Don't** shrink Yellowtail into a small label above a heading; script completes a sign at 1.6rem or larger.
-- **Don't** fall back to a photo hero over a white card grid.
-- **Don't** introduce a new display face; signage is Bungee and Bungee Inline only.
+- **Don't** use caramel as text on cream, or use caramel anywhere beyond the drag cursor, the badge and the dock's order pill.
+- **Don't** introduce a third field colour or a tinted panel inside a band.
+- **Don't** set buttons, chips or tags in Bodoni, or headlines in Hanken.
+- **Don't** put shadows on cards, pills, bands or the top bar.
+- **Don't** use green for anything but the open-now status.
+- **Don't** build card grids of icons or scatter decoration; one product leads each section.
