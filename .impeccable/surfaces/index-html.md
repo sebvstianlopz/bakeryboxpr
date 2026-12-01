@@ -18,7 +18,7 @@ Constraints: static HTML/CSS/JS; ES default + EN toggle; no third-party platform
 THESIS: Bakery Box as an editorial patisserie page. The owner's cutout pastry sits on the giant serif wordmark, and the food photograph does the persuading. The page refuses a busy template: no card grid of icons and no scattered decoration, and each section is led by one product.
 
 OWN-WORLD:
-- Colour: café brown (#4a2b1d) and cream (#f2e8d8), committed as alternating full-width bands, with espresso ink text. Caramel is used only for dots, the drag cursor and the badge.
+- Colour: café brown (#4a2b1d) and cream (#f2e8d8), committed as alternating full-width bands, with espresso ink text. Caramel is used for the drag cursor, the badge and the phone dock's order pill. Its light tint carries the italic accent words on brown and today's row in the hours (the references' accent-colour italics, translated to the café palette). The open dot is green.
 - Type: Bodoni Moda display with italic accent words, and Hanken Grotesk for reading.
 - Components: the logo's hairline square repeats as the hero frame. Pill buttons and pill labels, 22px-radius photo cards, a rotating circular badge, and monoline pastry drawings.
 

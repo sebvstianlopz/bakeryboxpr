@@ -248,7 +248,6 @@
   function renderStory() {
     var wrap = $("#story-photos");
     wrap.textContent = "";
-    var doodles = ["croissant", "cafe"];
     B.storyPhotos.forEach(function (p, i) {
       var fig = el("figure", "photo photo--" + (i + 1) + " reveal");
       var frame = el("div", "photo__frame");
@@ -257,11 +256,11 @@
         frame.appendChild(img);
       } else {
         frame.classList.add("is-empty");
+        if (p.drawing) frame.appendChild(drawing(p.drawing, "photo__drawing"));
         frame.appendChild(el("span", "photo__label", pick(p.label)));
         frame.appendChild(el("span", "tag", t("tag.photo")));
       }
       fig.appendChild(frame);
-      fig.appendChild(drawing(doodles[i % doodles.length], "photo__doodle"));
       wrap.appendChild(fig);
     });
   }
@@ -374,6 +373,15 @@
     });
   }
 
+  // Keep the pastry centred on the gap between "Bakery" and "Box" (the words differ in width).
+  function placeHeroArt() {
+    var stage = $(".hero__stage"), lines = $$(".hero__line");
+    if (!stage || lines.length < 2) return;
+    var s = stage.getBoundingClientRect(), a = lines[0].getBoundingClientRect(), b = lines[1].getBoundingClientRect();
+    if (b.left > a.right) stage.style.setProperty("--gap-x", ((a.right + b.left) / 2 - s.left) + "px");
+    else stage.style.removeProperty("--gap-x"); // stacked (phones): centred by CSS
+  }
+
   // Signature moment: the hero pastry lifts off the page a little faster than the letters.
   function heroLift() {
     var art = $("#hero-art"), word = $(".hero__word");
@@ -412,6 +420,9 @@
   applyLang(storage(function (s) { return s.getItem("bb-lang"); }) || "es");
   carousel();
   renderSchema();
+  placeHeroArt();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeHeroArt);
+  window.addEventListener("resize", placeHeroArt);
   heroLift();
   dock();
   setInterval(renderStatus, 30000);

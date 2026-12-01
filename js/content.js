@@ -74,14 +74,15 @@ window.BAKERY = {
   },
 
   // The featured item in the brown "statement" band, with its little spec sheet.
+  // (Boxes get their own section further down, so lead with something else here.)
   signature: {
-    cutout: "",                               // e.g. "assets/img/products/caja-surtida.png"
-    drawing: "caja",
-    name: { es: "Caja surtida", en: "Assorted box" },
+    cutout: "",                               // e.g. "assets/img/products/cafe-con-leche.png"
+    drawing: "cafe",
+    name: { es: "Café con leche", en: "Café con leche" },
     specs: [
-      { label: { es: "Lleva", en: "Inside" }, value: { es: "Lo mejor de la vitrina del día", en: "The best of the day's display case" } },
-      { label: { es: "Ideal para", en: "Made for" }, value: { es: "Compartir, la oficina o regalar", en: "Sharing, the office or gifting" } },
-      { label: { es: "Perfecta con", en: "Perfect with" }, value: { es: "Un café con leche", en: "A café con leche" } },
+      { label: { es: "Lleva", en: "Made with" }, value: { es: "Café colado y leche espumosa", en: "Brewed coffee and steamed milk" } },
+      { label: { es: "Ideal para", en: "Made for" }, value: { es: "Empezar la mañana", en: "Starting the morning" } },
+      { label: { es: "Perfecto con", en: "Perfect with" }, value: { es: "Una mallorca", en: "A mallorca" } },
     ],
     placeholder: true,
   },
@@ -121,8 +122,8 @@ window.BAKERY = {
 
   // Two photos for the story section, 4:5, ~1600px tall. TODO: your team and your shop.
   storyPhotos: [
-    { img: "", alt: { es: "El equipo de Bakery Box en el obrador", en: "The Bakery Box team at work" }, label: { es: "Foto del equipo", en: "Team photo" } },
-    { img: "", alt: { es: "El local de Bakery Box en Trujillo Alto", en: "The Bakery Box shop in Trujillo Alto" }, label: { es: "Foto del local", en: "Shop photo" } },
+    { img: "", drawing: "gorro", alt: { es: "El equipo de Bakery Box en el obrador", en: "The Bakery Box team at work" }, label: { es: "Foto del equipo", en: "Team photo" } },
+    { img: "", drawing: "tienda", alt: { es: "El local de Bakery Box en Trujillo Alto", en: "The Bakery Box shop in Trujillo Alto" }, label: { es: "Foto del local", en: "Shop photo" } },
   ],
 
   // TODO: paste three real reviews (Google, Facebook or Instagram) with permission.

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><title>Fachada de la tienda (dibujo)</title>
+<path d="M30 70h140v100H30z"/>
+<path d="M24 70l12-30h128l12 30"/>
+<path d="M24 70c0 10 14 10 14 0 0 10 14 10 14 0 0 10 14 10 14 0 0 10 14 10 14 0 0 10 14 10 14 0 0 10 14 10 14 0 0 10 14 10 14 0 0 10 14 10 14 0 0 10 14 10 14 0 0 10 14 10 14 0" stroke-width="2"/>
+<path d="M46 98h56v44H46zM118 98h36v72"/>
+<path d="M74 98v44M46 120h56" stroke-width="1.8"/>
+<path d="M146 136v4"/>
+<path d="M60 52h80" stroke-width="1.8"/>
+</svg>

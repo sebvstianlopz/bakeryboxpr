@@ -14,6 +14,7 @@ window.I18N = {
 
     "hero.caption": "Hecho desde cero, en tandas pequeñas.",
     "hero.place": "Trujillo Alto, Puerto Rico",
+    "hero.kinds": "Panadería · Repostería · Café",
     "hero.art": "Dibujo de una caja de Bakery Box",
 
     "cta.visit": "Visítanos",
@@ -90,6 +91,7 @@ window.I18N = {
 
     "hero.caption": "Made from scratch, in small batches.",
     "hero.place": "Trujillo Alto, Puerto Rico",
+    "hero.kinds": "Bakery · Pastries · Coffee",
     "hero.art": "Drawing of a Bakery Box box",
 
     "cta.visit": "Visit us",
