@@ -222,6 +222,8 @@
     $$(".js-tel").forEach(function (n) { n.href = "tel:" + B.phone.tel; });
     $$(".js-phone-display").forEach(function (n) { n.textContent = B.phone.display; });
     $$(".js-instagram").forEach(function (n) { n.href = "https://www.instagram.com/" + B.instagram + "/"; });
+    // No link to a handle the owner hasn't confirmed: it could belong to someone else.
+    $$(".js-instagram").forEach(function (n) { n.hidden = !OK.instagram; });
     $$(".js-ig-handle").forEach(function (n) { n.textContent = OK.instagram ? "@" + B.instagram : ""; });
     $$(".js-address-sample").forEach(function (n) { n.hidden = !!OK.address; });
     $$(".js-doordash").forEach(function (n) { n.href = B.doordashUrl; });
