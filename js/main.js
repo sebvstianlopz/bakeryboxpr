@@ -213,6 +213,7 @@
       track.classList.add("is-dragging"); rail.classList.add("is-pressed");
     });
     window.addEventListener("pointermove", function (e) {
+      rail.classList.toggle("is-hover", fine.matches && e.pointerType === "mouse" && (down || rail.contains(e.target)));
       if (fine.matches) {
         var r = rail.getBoundingClientRect();
         cursor.style.transform = "translate(" + (e.clientX - r.left) + "px," + (e.clientY - r.top) + "px) translate(-50%,-50%)";
@@ -226,8 +227,7 @@
       down = false; track.classList.remove("is-dragging"); rail.classList.remove("is-pressed");
     });
     track.addEventListener("click", function (e) { if (moved > 6) { e.preventDefault(); e.stopPropagation(); } }, true);
-    rail.addEventListener("pointerenter", function (e) { if (fine.matches && e.pointerType === "mouse") rail.classList.add("is-hover"); });
-    rail.addEventListener("pointerleave", function () { rail.classList.remove("is-hover"); });
+    rail.addEventListener("pointerleave", function () { if (!down) rail.classList.remove("is-hover"); });
   }
 
   /* ── boxes, story, reviews ───────────────── */
