@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title data-i18n="meta.title">Bakery Box PR · Panadería, repostería y café en Trujillo Alto</title>
   <meta name="description" data-i18n-attr="content:meta.desc" content="Café, desayunos, postres y cajas surtidas hechos desde cero, en tandas pequeñas. Visítanos en Trujillo Alto, Puerto Rico, u ordena en DoorDash.">
-  <meta name="theme-color" content="#2FA79B">
+  <meta name="theme-color" content="#1F7C74">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Bakery Box PR · Trujillo Alto">
   <meta property="og:description" data-i18n-attr="content:meta.desc" content="Café, desayunos, postres y cajas surtidas hechos desde cero, en tandas pequeñas. Visítanos en Trujillo Alto, Puerto Rico, u ordena en DoorDash.">
@@ -26,6 +26,7 @@
       <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.3a10 10 0 0 0 6.2 6.2l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></symbol>
       <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
       <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.2" cy="6.8" r="1.3" fill="currentColor"/></symbol>
+      <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8.5a1.5 1.5 0 0 1 1.5-1.5h2.2l1.4-2h5.8l1.4 2h2.2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.4" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
       <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
     </defs>
   </svg>
@@ -61,28 +62,29 @@
           <span class="letters__fill" aria-hidden="true">Bakery Box</span>
           <span class="letters__inline">Bakery Box</span>
         </span>
+        <svg class="flourish" viewBox="0 0 360 28" aria-hidden="true" focusable="false"><path d="M4 14h120c12 0 16-10 26-10s12 10 30 10 20-10 30-10 14 10 26 10h120" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M150 14c10 0 14 8 30 8s20-8 30-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="180" cy="14" r="4" fill="currentColor"/></svg>
         <span class="sign__place" data-i18n="hero.place">Trujillo Alto, Puerto Rico</span>
       </h1>
 
       <div class="storefront__row">
         <figure class="window">
-          <div class="window__transom">
-            <p class="gilt">
-              <span class="gilt__script" data-i18n="hero.glass1">Hecho desde cero</span>
-              <span class="gilt__block" data-i18n="hero.glass2">en tandas pequeñas</span>
-            </p>
-          </div>
           <div class="window__pane" id="hero-pane">
             <!-- filled from content.js: real photo, or the painted art -->
           </div>
+          <!-- lettering painted on the glass, over whatever is in the window -->
+          <p class="gilt">
+            <span class="gilt__script" data-i18n="hero.glass1">Hecho desde cero</span>
+            <span class="gilt__block" data-i18n="hero.glass2">en tandas pequeñas</span>
+          </p>
         </figure>
 
         <div class="counter">
           <div class="neon" id="neon" data-state="closed" role="status" aria-live="polite">
-            <span class="neon__word neon__word--open" data-i18n="neon.open">Abierto</span>
-            <span class="neon__word neon__word--closed" data-i18n="neon.closed">Cerrado</span>
+            <span class="neon__standoff" aria-hidden="true"></span><span class="neon__standoff" aria-hidden="true"></span><span class="neon__standoff" aria-hidden="true"></span><span class="neon__standoff" aria-hidden="true"></span>
+            <span class="neon__word neon__word--open" aria-hidden="true"><span class="neon__tube" data-i18n="neon.open">Abierto</span><span class="neon__lit" data-i18n="neon.open">Abierto</span></span>
+            <span class="neon__word neon__word--closed" aria-hidden="true"><span class="neon__tube" data-i18n="neon.closed">Cerrado</span></span>
           </div>
-          <p class="counter__status"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg> <span class="js-status-line">&nbsp;</span></p>
+          <p class="counter__status"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg> <span class="js-status-line">&nbsp;</span> <span class="tag tag--inline js-hours-sample" data-i18n="tag.hours" hidden>Horario de ejemplo</span></p>
           <p class="counter__lede" data-i18n="hero.lede">Café, desayunos y postres hechos aquí mismo, poco a la vez. Ven a sentarte un rato o llévate una caja.</p>
           <div class="counter__actions">
             <a class="plaque plaque--red" href="#visitanos">
@@ -120,10 +122,7 @@
           <span class="script script--yellow" data-i18n="story.script">en tandas pequeñas</span>
         </h2>
         <p class="story__body reveal" data-i18n="story.body">Amasamos, horneamos y colamos aquí mismo, en Trujillo Alto.</p>
-        <dl class="story__points reveal">
-          <div><dt data-i18n="story.p1h">Desde cero</dt><dd data-i18n="story.p1">Nada de mezclas de caja.</dd></div>
-          <div><dt data-i18n="story.p2h">Tandas pequeñas</dt><dd data-i18n="story.p2">Horneamos poco y seguido.</dd></div>
-        </dl>
+        <p class="story__pull reveal" data-i18n="story.pull">Nada de mezclas de caja: la caja es lo único que viene hecho.</p>
         <div class="story__photos" id="story-photos"><!-- from content.js --></div>
       </div>
     </section>
@@ -147,12 +146,12 @@
       </header>
       <div class="visit__grid">
         <div class="board board--hours reveal">
-          <h3 class="board__label"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg> <span data-i18n="visit.hours">Horario</span></h3>
+          <h3 class="board__label"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg> <span data-i18n="visit.hours">Horario</span> <span class="tag tag--inline js-hours-sample" data-i18n="tag.hours" hidden>Horario de ejemplo</span></h3>
           <table class="hours" id="hours-table"><tbody></tbody></table>
           <p class="hours__status"><span class="dot" aria-hidden="true"></span><span class="js-status-line"></span></p>
         </div>
         <div class="board board--where reveal">
-          <h3 class="board__label"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg> <span data-i18n="visit.address">Dirección</span></h3>
+          <h3 class="board__label"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg> <span data-i18n="visit.address">Dirección</span> <span class="tag tag--inline js-address-sample" data-i18n="tag.sample" hidden>Ejemplo</span></h3>
           <address class="where" id="address"></address>
           <div class="where__actions">
             <a class="plaque plaque--red js-maps" href="#" target="_blank" rel="noopener">

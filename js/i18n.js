@@ -45,14 +45,12 @@ window.I18N = {
     "tag.sample": "Ejemplo",
     "tag.photo": "Foto de ejemplo",
     "tag.review": "Reseña de ejemplo",
+    "tag.hours": "Horario de ejemplo",
 
     "story.title": "Hecho desde cero",
     "story.script": "en tandas pequeñas",
     "story.body": "Amasamos, horneamos y colamos aquí mismo, en Trujillo Alto. Hacemos poco a la vez para que lo que te llevas esté fresco, no guardado.",
-    "story.p1h": "Desde cero",
-    "story.p1": "Nada de mezclas de caja. La caja es lo único que viene hecho.",
-    "story.p2h": "Tandas pequeñas",
-    "story.p2": "Horneamos poco y seguido, para que lo de la vitrina esté fresco.",
+    "story.pull": "Nada de mezclas de caja: la caja es lo único que viene hecho.",
 
     "reviews.title": "Lo que dicen los vecinos",
     "reviews.ig": "Míranos en Instagram",
@@ -116,14 +114,12 @@ window.I18N = {
     "tag.sample": "Sample",
     "tag.photo": "Sample photo",
     "tag.review": "Sample review",
+    "tag.hours": "Sample hours",
 
     "story.title": "Made from scratch",
     "story.script": "in small batches",
     "story.body": "We knead, bake and brew right here in Trujillo Alto. We make a little at a time, so what you take home is fresh, not stored.",
-    "story.p1h": "From scratch",
-    "story.p1": "No boxed mixes. The box is the only thing that comes ready-made.",
-    "story.p2h": "Small batches",
-    "story.p2": "We bake little and often, so what's in the case is fresh.",
+    "story.pull": "No boxed mixes: the box is the only thing that comes ready-made.",
 
     "reviews.title": "What the neighbours say",
     "reviews.ig": "See us on Instagram",

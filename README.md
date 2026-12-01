@@ -38,6 +38,14 @@ Everything about the business lives in **`js/content.js`**. Open it and replace 
 | Team and shop photos | `storyPhotos` |
 | Real customer reviews | `reviews` |
 
+### Mark details as real
+At the top of `content.js` there is a `confirmed` list:
+```
+hours, address, phone, instagram, doordash
+```
+- While a detail is `false`, the page shows it with a "Horario de ejemplo" or "Ejemplo" tag and leaves it out of the search-engine data.
+- Set each to `true` once you've put in the real value.
+
 ### Adding your photos
 1. Copy each photo into `assets/img/`, e.g. `assets/img/cafe-con-leche.jpg`.
 2. In `content.js`, set that item's `img` to the path, e.g. `img: "assets/img/cafe-con-leche.jpg"`.

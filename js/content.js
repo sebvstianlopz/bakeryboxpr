@@ -15,6 +15,17 @@
 window.BAKERY = {
   name: "Bakery Box PR",
 
+  // Flip each one to true once you've put the real value in below.
+  // While false, the page marks that detail as a sample and keeps it out of
+  // the search-engine data, so nobody is sent to a made-up address or hours.
+  confirmed: {
+    hours: false,
+    address: false,
+    phone: false,
+    instagram: false,
+    doordash: false,
+  },
+
   // TODO: paste your DoorDash store link (open your store on doordash.com and copy the address bar).
   doordashUrl: "https://www.doordash.com/",
 

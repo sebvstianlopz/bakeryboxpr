@@ -6,6 +6,7 @@
   var DAY_KEYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
   var TZ = "America/Puerto_Rico";
   var lang = "es";
+  var OK = B.confirmed || {};
 
   /* ── helpers ─────────────────────────────── */
   function $(sel, root) { return (root || document).querySelector(sel); }
@@ -73,6 +74,7 @@
     }
     lastOpen = s.open;
     $$(".js-status-line").forEach(function (n) { n.textContent = s.line; });
+    $$(".js-hours-sample").forEach(function (n) { n.hidden = !!OK.hours; });
     $$(".hours__status").forEach(function (n) { n.dataset.state = s.open ? "open" : "closed"; });
     var row = $("#hours-table tr.is-today");
     if (!row || +row.dataset.day !== nowInPR().day) renderHours();
@@ -184,7 +186,7 @@
         fig.appendChild(img);
       } else {
         var ph = el("div", "snap__empty");
-        ph.innerHTML = '<svg class="ico" aria-hidden="true"><use href="#i-ig"/></svg>';
+        ph.innerHTML = '<svg class="ico" aria-hidden="true"><use href="#i-camera"/></svg>';
         ph.appendChild(el("span", null, pick(p.label)));
         fig.appendChild(ph);
         fig.appendChild(el("span", "tag", t("tag.photo")));
@@ -220,7 +222,8 @@
     $$(".js-tel").forEach(function (n) { n.href = "tel:" + B.phone.tel; });
     $$(".js-phone-display").forEach(function (n) { n.textContent = B.phone.display; });
     $$(".js-instagram").forEach(function (n) { n.href = "https://www.instagram.com/" + B.instagram + "/"; });
-    $$(".js-ig-handle").forEach(function (n) { n.textContent = "@" + B.instagram; });
+    $$(".js-ig-handle").forEach(function (n) { n.textContent = OK.instagram ? "@" + B.instagram : ""; });
+    $$(".js-address-sample").forEach(function (n) { n.hidden = !!OK.address; });
     $$(".js-doordash").forEach(function (n) { n.href = B.doordashUrl; });
     $$(".js-year").forEach(function (n) { n.textContent = new Date().getFullYear(); });
   }
@@ -242,20 +245,20 @@
       name: B.name,
       description: T.es["meta.desc"],
       url: location.origin + location.pathname,
-      telephone: B.phone.tel,
       servesCuisine: ["Puerto Rican", "Bakery", "Coffee"],
       address: {
         "@type": "PostalAddress",
-        streetAddress: B.address.street,
         addressLocality: B.address.city,
         addressRegion: B.address.region,
-        postalCode: B.address.postalCode,
         addressCountry: B.address.country,
       },
-      openingHoursSpecification: spec,
-      sameAs: ["https://www.instagram.com/" + B.instagram + "/"],
-      potentialAction: { "@type": "OrderAction", target: B.doordashUrl },
     };
+    // Only facts the owner has confirmed in content.js go to search engines.
+    if (OK.address) { data.address.streetAddress = B.address.street; data.address.postalCode = B.address.postalCode; }
+    if (OK.phone) data.telephone = B.phone.tel;
+    if (OK.hours) data.openingHoursSpecification = spec;
+    if (OK.instagram) data.sameAs = ["https://www.instagram.com/" + B.instagram + "/"];
+    if (OK.doordash) data.potentialAction = { "@type": "OrderAction", target: B.doordashUrl };
     var s = $("#ld-bakery") || el("script");
     s.type = "application/ld+json";
     s.id = "ld-bakery";
