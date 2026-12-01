@@ -6,11 +6,10 @@
  *
  *  Anything marked TODO is a placeholder waiting for real info.
  *  Placeholders show a small "Ejemplo" tag on the page; once you
- *  set `placeholder: false` (or add a real `img`) the tag goes away.
+ *  add a real photo (or set `placeholder: false`) the tag goes away.
  *
- *  Photos: put your files in assets/img/ and point `img` at them,
- *  e.g.  img: "assets/img/cafe-con-leche.jpg"
- *  Square-ish photos (1:1 or 4:5) work best for the menu.
+ *  Photos: put your files in assets/img/ (products in assets/img/products/)
+ *  and point `cutout` / `img` at them. See the Images section below.
  */
 window.BAKERY = {
   name: "Bakery Box PR",
@@ -48,6 +47,9 @@ window.BAKERY = {
   // TODO: Instagram handle without the @
   instagram: "bakeryboxpr",
 
+  // From the logo.
+  email: "bakeryboxpr@gmail.com",
+
   // Opening hours in Puerto Rico time, 24-hour "HH:MM". null = closed that day.
   // TODO: replace with your real hours.
   hours: {
@@ -60,73 +62,64 @@ window.BAKERY = {
     sat: ["07:00", "18:00"],
   },
 
-  // The big picture in the shop window at the top. Leave img empty to show the painted art.
-  hero: { img: "", alt: { es: "", en: "" } },
+  // ── Images ────────────────────────────────────────────────
+  // Cutouts = PNG photos with the background removed (transparent), ~1200px+.
+  // Until a photo is set, a line drawing stands in, tagged "Ejemplo".
 
-  // The menu board. Categories show in this order.
-  // TODO: replace names, descriptions and art with your real products and photos.
-  menu: [
-    {
-      id: "cafe",
-      title: { es: "Café", en: "Coffee" },
-      items: [
-        {
-          name: { es: "Café con leche", en: "Café con leche" },
-          desc: { es: "Colado fuerte, leche espumosa.", en: "Strong-brewed, with steamed milk." },
-          art: "assets/img/art/cafe-con-leche.svg", img: "", placeholder: true,
-        },
-        {
-          name: { es: "Cortadito", en: "Cortadito" },
-          desc: { es: "Espresso cortado con un chin de leche.", en: "Espresso cut with a splash of milk." },
-          art: "assets/img/art/cortadito.svg", img: "", placeholder: true,
-        },
-      ],
-    },
-    {
-      id: "desayunos",
-      title: { es: "Desayunos", en: "Breakfast" },
-      items: [
-        {
-          name: { es: "Mallorca", en: "Mallorca" },
-          desc: { es: "Suavecita, con azúcar en polvo.", en: "Soft sweet bun, dusted with powdered sugar." },
-          art: "assets/img/art/mallorca.svg", img: "", placeholder: true,
-        },
-        {
-          name: { es: "Sándwich de desayuno", en: "Breakfast sandwich" },
-          desc: { es: "Jamón, queso y huevo en pan de la casa.", en: "Ham, egg and cheese on house bread." },
-          art: "assets/img/art/sandwich.svg", img: "", placeholder: true,
-        },
-      ],
-    },
-    {
-      id: "postres",
-      title: { es: "Postres", en: "Desserts" },
-      items: [
-        {
-          name: { es: "Quesito", en: "Quesito" },
-          desc: { es: "Hojaldre con queso crema.", en: "Flaky pastry filled with sweet cream cheese." },
-          art: "assets/img/art/quesito.svg", img: "", placeholder: true,
-        },
-        {
-          name: { es: "Flan", en: "Flan" },
-          desc: { es: "Cremoso, con caramelo.", en: "Silky custard under caramel." },
-          art: "assets/img/art/flan.svg", img: "", placeholder: true,
-        },
-      ],
-    },
-  ],
-
-  // The featured box (the namesake). Shown large under the menu board.
-  box: {
-    name: { es: "Cajas surtidas", en: "Assorted boxes" },
-    desc: {
-      es: "Una caja con lo mejor de la vitrina, lista para compartir en casa, llevar a la oficina o regalar.",
-      en: "A box of the best from our display case, ready to share at home, bring to the office or give as a gift.",
-    },
-    art: "assets/img/art/caja.svg", img: "", placeholder: true,
+  // The big pastry that floats over BAKERY BOX at the top. Transparent PNG, ~2000px wide.
+  hero: {
+    cutout: "",                               // e.g. "assets/img/hero.png"
+    drawing: "caja",
+    alt: { es: "", en: "" },                  // describe the photo, e.g. "Caja abierta con quesitos y mallorcas"
   },
 
-  // Two photos for the "Hecho desde cero" story section. TODO: your team and your shop.
+  // The featured item in the brown "statement" band, with its little spec sheet.
+  signature: {
+    cutout: "",                               // e.g. "assets/img/products/caja-surtida.png"
+    drawing: "caja",
+    name: { es: "Caja surtida", en: "Assorted box" },
+    specs: [
+      { label: { es: "Lleva", en: "Inside" }, value: { es: "Lo mejor de la vitrina del día", en: "The best of the day's display case" } },
+      { label: { es: "Ideal para", en: "Made for" }, value: { es: "Compartir, la oficina o regalar", en: "Sharing, the office or gifting" } },
+      { label: { es: "Perfecta con", en: "Perfect with" }, value: { es: "Un café con leche", en: "A café con leche" } },
+    ],
+    placeholder: true,
+  },
+
+  // Menu filters, in this order.
+  categories: [
+    { id: "cafe", title: { es: "Café", en: "Coffee" } },
+    { id: "desayunos", title: { es: "Desayunos", en: "Breakfast" } },
+    { id: "postres", title: { es: "Postres", en: "Desserts" } },
+    { id: "cajas", title: { es: "Cajas", en: "Boxes" } },
+  ],
+
+  // "Lo más pedido": the sliding row of products. TODO: your real items and cutouts.
+  products: [
+    { cat: "cafe", drawing: "cafe", cutout: "", placeholder: true,
+      name: { es: "Café con leche", en: "Café con leche" },
+      desc: { es: "Colado fuerte, leche espumosa.", en: "Strong-brewed, with steamed milk." } },
+    { cat: "desayunos", drawing: "mallorca", cutout: "", placeholder: true,
+      name: { es: "Mallorca", en: "Mallorca" },
+      desc: { es: "Suavecita, con azúcar en polvo.", en: "Soft sweet bun, dusted with powdered sugar." } },
+    { cat: "postres", drawing: "quesito", cutout: "", placeholder: true,
+      name: { es: "Quesito", en: "Quesito" },
+      desc: { es: "Hojaldre con queso crema.", en: "Flaky pastry filled with sweet cream cheese." } },
+    { cat: "desayunos", drawing: "croissant", cutout: "", placeholder: true,
+      name: { es: "Croissant", en: "Croissant" },
+      desc: { es: "Mantequilla, capas y paciencia.", en: "Butter, layers and patience." } },
+    { cat: "postres", drawing: "flan", cutout: "", placeholder: true,
+      name: { es: "Flan", en: "Flan" },
+      desc: { es: "Cremoso, con caramelo.", en: "Silky custard under caramel." } },
+    { cat: "cajas", drawing: "caja", cutout: "", placeholder: true,
+      name: { es: "Caja surtida", en: "Assorted box" },
+      desc: { es: "Lo mejor de la vitrina, para compartir.", en: "The best of the case, to share." } },
+  ],
+
+  // The open-box photo in the brown "Cajas" band. Normal photo, ~1600×1200.
+  boxPhoto: { img: "", alt: { es: "Una caja surtida abierta", en: "An open assorted box" } },
+
+  // Two photos for the story section, 4:5, ~1600px tall. TODO: your team and your shop.
   storyPhotos: [
     { img: "", alt: { es: "El equipo de Bakery Box en el obrador", en: "The Bakery Box team at work" }, label: { es: "Foto del equipo", en: "Team photo" } },
     { img: "", alt: { es: "El local de Bakery Box en Trujillo Alto", en: "The Bakery Box shop in Trujillo Alto" }, label: { es: "Foto del local", en: "Shop photo" } },

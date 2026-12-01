@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><title>Quesito (ilustración de ejemplo)</title>
-<ellipse cx="100" cy="160" rx="80" ry="12" fill="#13706A" opacity=".25"/>
-<g transform="rotate(-14 100 110)">
-<rect x="34" y="78" width="132" height="56" rx="26" fill="#D98A34" stroke="#1E140F" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M58 80c-6 16-6 36 0 52M86 80c-6 16-6 36 0 52M114 80c-6 16-6 36 0 52M142 80c-6 16-6 36 0 52" stroke="#A65A1E" stroke-width="4" fill="none" stroke-linecap="round"/>
-<ellipse cx="40" cy="106" rx="10" ry="22" fill="#FBF8F1" stroke="#1E140F" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="160" cy="106" rx="10" ry="22" fill="#FBF8F1" stroke="#1E140F" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M56 88h90" stroke="#FFE9A8" stroke-width="7" stroke-linecap="round" opacity=".9"/>
-</g></svg>

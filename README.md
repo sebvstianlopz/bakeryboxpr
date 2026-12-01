@@ -4,10 +4,10 @@ The website for **Bakery Box PR**, a bakery and coffee spot in Trujillo Alto, Pu
 - **visit the store**, or
 - **order on DoorDash**.
 
-The look is a hand-painted panadería storefront:
-- *rotulación*-style sign lettering on a painted aqua wall;
-- painted signboards and plaque buttons;
-- a neon **ABIERTO / CERRADO** sign that switches on its own from your opening hours, in Puerto Rico time.
+The look is an editorial bakery page in café brown and cream:
+- the logo's "Bakery / Box" serif, set huge across the top, with your star pastry floating over it;
+- pill buttons, a slide-through "Lo más pedido" row, and a big wordmark footer;
+- a live **Abierto ahora / Cerrado** status that switches on its own from your opening hours, in Puerto Rico time.
 
 The site is in Spanish, with an **ES / EN** switch in the top bar.
 
@@ -33,8 +33,11 @@ Everything about the business lives in **`js/content.js`**. Open it and replace 
 | Phone | `phone` |
 | Instagram | `instagram` |
 | Opening hours (Puerto Rico time, 24h) | `hours` |
-| Menu items: names and descriptions in ES and EN | `menu` |
-| Featured assorted box | `box` |
+| Email (from your logo) | `email` |
+| Star pastry floating over the title | `hero` |
+| Featured item with its little spec sheet | `signature` |
+| "Lo más pedido" products and filters | `products`, `categories` |
+| Open-box photo | `boxPhoto` |
 | Team and shop photos | `storyPhotos` |
 | Real customer reviews | `reviews` |
 
@@ -47,16 +50,21 @@ hours, address, phone, instagram, doordash
 - Set each to `true` once you've put in the real value.
 
 ### Adding your photos
-1. Copy each photo into `assets/img/`, e.g. `assets/img/cafe-con-leche.jpg`.
-2. In `content.js`, set that item's `img` to the path, e.g. `img: "assets/img/cafe-con-leche.jpg"`.
-3. Once an item has a real photo, its "Ejemplo" tag disappears.
+
+| Slot in `content.js` | What to send | Format |
+|---|---|---|
+| `hero.cutout` | Your star item, background removed | Transparent PNG, ~2000px wide |
+| `signature.cutout` and each `products[].cutout` | Best sellers, background removed | Transparent PNG, ~1200×1200 |
+| `boxPhoto.img` | An open assorted box | Photo, ~1600×1200 |
+| `storyPhotos[].img` | Your team, your shop | Photo, 4:5, ~1600px tall |
+
+1. Copy the files into `assets/img/` (products into `assets/img/products/`).
+2. Put each path in its slot, e.g. `cutout: "assets/img/products/quesito.png"`.
+3. Once a slot has a real photo, its "Ejemplo" tag disappears.
 4. For a review that's real, set `placeholder: false` and its "Reseña de ejemplo" tag disappears.
+5. For the hero, also fill `hero.alt` in both languages, describing the photo.
 
-Tips:
-- Square or 4:5 photos look best in the menu.
-- For the big shop-window picture at the top, set `hero.img`, plus `hero.alt` in both languages describing the photo.
-
-The painted illustrations in `assets/img/art/` stand in until your photos arrive.
+Until then, line drawings in `assets/img/drawings/` stand in.
 
 ### Changing words on the page
 Interface text (headings, buttons, the story) is in **`js/i18n.js`**, with Spanish under `es` and English under `en`. Keep the same keys in both.
@@ -65,17 +73,18 @@ Interface text (headings, buttons, the story) is in **`js/i18n.js`**, with Spani
 
 ```
 index.html            page structure
-css/styles.css        the painted-storefront look
+css/styles.css        the café-and-cream look
 js/content.js         ← your business details (edit this)
 js/i18n.js            Spanish / English text
-js/main.js            menu, hours, open/closed sign, language switch, search-engine data
-assets/fonts/         self-hosted fonts (Bungee, Bungee Inline, Yellowtail, Rubik)
-assets/img/           art, favicon, social-share image
+js/main.js            products, slider, hours, open/closed status, language switch, search-engine data
+assets/fonts/         self-hosted fonts (Bodoni Moda, Hanken Grotesk)
+assets/img/           drawings, favicon, social-share image (your photos go here too)
 PRODUCT.md            what the site is for (product notes)
 ```
 
 ## Good to know
-- **Search engines:** the page builds `Bakery` structured data (address, hours, phone, Instagram, DoorDash order link) from `content.js`, so it stays correct when you edit that file.
+- **Search engines:** the page builds `Bakery` structured data from `content.js`. Only details marked `true` under `confirmed` are included.
+- **Logo:** recreated in type for now. Send the original file to swap it in exactly.
 - **Social-share preview:** the image is `assets/img/og-image.jpg`. Retake it after adding real photos.
 - **Accessibility:**
   - keyboard friendly, with a skip link and visible focus;

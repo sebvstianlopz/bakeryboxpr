@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><title>Sándwich de desayuno (ilustración de ejemplo)</title>
-<ellipse cx="100" cy="170" rx="76" ry="12" fill="#13706A" opacity=".25"/>
-<path d="M30 140c0-14 30-20 70-20s70 6 70 20-30 24-70 24-70-10-70-24z" fill="#E7A24A" stroke="#1E140F" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M26 124c20-10 128-10 148 0l-6 14c-40 8-96 8-136 0z" fill="#F6C02E" stroke="#1E140F" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M28 112c24-12 120-12 144 0 2 8-2 12-8 14-42 8-86 8-128 0-6-2-10-6-8-14z" fill="#E86A84" stroke="#1E140F" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M36 108c0-38 30-60 64-60s64 22 64 60c-20 8-108 8-128 0z" fill="#E7A24A" stroke="#1E140F" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<g fill="#fff" stroke="#1E140F" stroke-width="1.5"><circle cx="70" cy="74" r="4"/><circle cx="100" cy="62" r="5"/><circle cx="128" cy="74" r="4"/><circle cx="86" cy="90" r="3"/><circle cx="116" cy="92" r="4"/><circle cx="146" cy="96" r="3"/><circle cx="56" cy="96" r="3"/></g>
-<path d="M60 70c10-12 24-16 36-16" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".7"/>
-</svg>

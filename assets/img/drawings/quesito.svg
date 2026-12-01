@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><title>Quesito (dibujo)</title>
+<path d="M44 78h112c14 0 24 12 24 26s-10 26-24 26H44c-14 0-24-12-24-26s10-26 24-26z"/>
+<path d="M44 78c-10 4-14 14-14 26s4 22 14 26c8-4 12-14 12-26s-4-22-12-26z"/>
+<path d="M44 92c-4 3-5 8-5 12s1 9 5 12c3-2 5-7 5-12s-2-9-5-12z" stroke-width="1.8"/>
+<path d="M74 80c-5 14-5 34 0 48M104 80c-5 14-5 34 0 48M134 80c-5 14-5 34 0 48M162 82c-4 13-4 31 0 44"/>
+<path d="M60 88h86" stroke-width="1.6" stroke-dasharray="2 7"/>
+</svg>

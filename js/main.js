@@ -3,10 +3,12 @@
 
   var B = window.BAKERY;
   var T = window.I18N;
+  var OK = B.confirmed || {};
   var DAY_KEYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
   var TZ = "America/Puerto_Rico";
   var lang = "es";
-  var OK = B.confirmed || {};
+  var activeCat = "all";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   /* ── helpers ─────────────────────────────── */
   function $(sel, root) { return (root || document).querySelector(sel); }
@@ -24,9 +26,7 @@
 
   function fmtTime(hhmm) {
     var p = hhmm.split(":"), h = +p[0], m = p[1];
-    var suffix = h < 12 ? "a.m." : "p.m.";
-    var h12 = h % 12 === 0 ? 12 : h % 12;
-    return h12 + ":" + m + " " + suffix;
+    return (h % 12 === 0 ? 12 : h % 12) + ":" + m + " " + (h < 12 ? "a.m." : "p.m.");
   }
   function toMin(hhmm) { var p = hhmm.split(":"); return (+p[0]) * 60 + (+p[1]); }
 
@@ -37,8 +37,17 @@
     }).formatToParts(new Date());
     var o = {};
     parts.forEach(function (p) { o[p.type] = p.value; });
-    var day = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(o.weekday);
-    return { day: day, min: (+o.hour % 24) * 60 + (+o.minute) };
+    return { day: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(o.weekday), min: (+o.hour % 24) * 60 + (+o.minute) };
+  }
+
+  /* A line drawing that takes the colour of its surroundings (CSS mask). */
+  function drawing(name, cls, label) {
+    var d = el("span", "drawing " + (cls || ""));
+    // absolute URL: a url() inside a custom property resolves against the stylesheet, not the page
+    d.style.setProperty("--src", "url('" + new URL("assets/img/drawings/" + name + ".svg", document.baseURI).href + "')");
+    if (label) { d.setAttribute("role", "img"); d.setAttribute("aria-label", label); }
+    else d.setAttribute("aria-hidden", "true");
+    return d;
   }
 
   /* ── open / closed ───────────────────────── */
@@ -48,9 +57,7 @@
     if (today && now.min >= toMin(today[0]) && now.min < toMin(today[1])) {
       return { open: true, line: fill(t("status.closesAt"), { t: fmtTime(today[1]) }) };
     }
-    if (today && now.min < toMin(today[0])) {
-      return { open: false, line: fill(t("status.opensToday"), { t: fmtTime(today[0]) }) };
-    }
+    if (today && now.min < toMin(today[0])) return { open: false, line: fill(t("status.opensToday"), { t: fmtTime(today[0]) }) };
     for (var i = 1; i <= 7; i++) {
       var d = (now.day + i) % 7, h = B.hours[DAY_KEYS[d]];
       if (h) {
@@ -63,19 +70,12 @@
     return { open: false, line: t("status.closedToday") };
   }
 
-  var lastOpen = null;
   function renderStatus() {
     var s = status();
-    var neon = $("#neon");
-    neon.dataset.state = s.open ? "open" : "closed";
-    neon.setAttribute("aria-label", (s.open ? t("neon.open") : t("neon.closed")) + ". " + s.line);
-    if (lastOpen !== null && lastOpen !== s.open && s.open) {
-      neon.classList.remove("is-igniting"); void neon.offsetWidth; neon.classList.add("is-igniting");
-    }
-    lastOpen = s.open;
-    $$(".js-status-line").forEach(function (n) { n.textContent = s.line; });
+    $$(".js-status").forEach(function (n) { n.dataset.state = s.open ? "open" : "closed"; });
+    $$(".js-status-word").forEach(function (n) { n.textContent = s.open ? t("neon.open") : t("neon.closed"); });
+    $$(".js-status-line").forEach(function (n) { n.textContent = "· " + s.line; });
     $$(".js-hours-sample").forEach(function (n) { n.hidden = !!OK.hours; });
-    $$(".hours__status").forEach(function (n) { n.dataset.state = s.open ? "open" : "closed"; });
     var row = $("#hours-table tr.is-today");
     if (!row || +row.dataset.day !== nowInPR().day) renderHours();
   }
@@ -93,104 +93,175 @@
       var th = el("th", null, t("days")[d]);
       th.scope = "row";
       if (d === today) th.appendChild(el("span", "hours__today", t("visit.todayLabel")));
-      var td = el("td", h ? null : "is-closed", h ? fmtTime(h[0]) + " – " + fmtTime(h[1]) : t("visit.closed"));
-      tr.appendChild(th); tr.appendChild(td);
+      tr.appendChild(th);
+      tr.appendChild(el("td", h ? null : "is-closed", h ? fmtTime(h[0]) + " – " + fmtTime(h[1]) : t("visit.closed")));
       tbody.appendChild(tr);
     });
   }
 
-  /* ── menu board ──────────────────────────── */
-  function picture(item, alt, cls) {
-    var frame = el("div", "frame " + (cls || ""));
-    var img = el("img");
-    img.src = item.img || item.art;
-    img.alt = alt;
-    img.loading = "lazy";
-    img.decoding = "async";
-    if (!item.img) frame.classList.add("frame--art");
-    frame.appendChild(img);
-    if (item.placeholder && !item.img) frame.appendChild(el("span", "tag", t("tag.sample")));
-    return frame;
+  /* ── hero ────────────────────────────────── */
+  function renderHero() {
+    var art = $("#hero-art");
+    art.textContent = "";
+    if (B.hero.cutout) {
+      var img = el("img", "hero__cutout");
+      img.src = B.hero.cutout; img.alt = pick(B.hero.alt); img.fetchPriority = "high"; img.decoding = "async";
+      art.appendChild(img);
+    } else {
+      var name = B.hero.drawing || "caja";
+      if (name === "caja") art.appendChild(drawing("caja-fill", "hero__fill"));
+      art.appendChild(drawing(name, "hero__drawing", t("hero.art")));
+      art.appendChild(el("span", "tag tag--hero", t("tag.photo")));
+    }
   }
 
-  function renderMenu() {
-    var cols = $("#menu-cols");
-    cols.textContent = "";
-    B.menu.forEach(function (cat) {
-      var col = el("section", "col");
-      col.setAttribute("aria-labelledby", "cat-" + cat.id);
-      var h = el("h3", "col__title", pick(cat.title));
-      h.id = "cat-" + cat.id;
-      col.appendChild(h);
-      var ul = el("ul", "items");
-      cat.items.forEach(function (it) {
-        var li = el("li", "item");
-        li.appendChild(picture(it, pick(it.name)));
-        var txt = el("div", "item__txt");
-        txt.appendChild(el("p", "item__name", pick(it.name)));
-        txt.appendChild(el("p", "item__desc", pick(it.desc)));
-        li.appendChild(txt);
-        ul.appendChild(li);
+  /* ── signature item + spec sheet ─────────── */
+  function renderSignature() {
+    var s = B.signature, wrap = $("#signature");
+    wrap.textContent = "";
+    var media = el("div", "signature__media");
+    if (s.cutout) {
+      var img = el("img"); img.src = s.cutout; img.alt = pick(s.name); img.loading = "lazy";
+      media.appendChild(img);
+    } else {
+      media.appendChild(drawing(s.drawing || "caja", "signature__drawing"));
+      if (s.placeholder) media.appendChild(el("span", "tag tag--onbrown", t("tag.photo")));
+    }
+    wrap.appendChild(media);
+    var body = el("div", "signature__body");
+    body.appendChild(el("h3", "signature__name", pick(s.name)));
+    var dl = el("dl", "specs");
+    s.specs.forEach(function (sp) {
+      var row = el("div", "specs__row");
+      row.appendChild(el("dt", null, pick(sp.label)));
+      row.appendChild(el("dd", null, pick(sp.value)));
+      dl.appendChild(row);
+    });
+    body.appendChild(dl);
+    wrap.appendChild(body);
+  }
+
+  /* ── most-loved carousel ─────────────────── */
+  function renderFilters() {
+    var f = $("#filters");
+    f.textContent = "";
+    var cats = [{ id: "all", title: { es: t("menu.all"), en: t("menu.all") } }].concat(B.categories);
+    cats.forEach(function (c) {
+      var b = el("button", "chip chip--filter", pick(c.title));
+      b.type = "button";
+      b.dataset.cat = c.id;
+      b.setAttribute("aria-pressed", String(c.id === activeCat));
+      b.addEventListener("click", function () {
+        activeCat = c.id;
+        $$(".chip--filter", f).forEach(function (x) { x.setAttribute("aria-pressed", String(x.dataset.cat === activeCat)); });
+        renderProducts();
+        $("#track").scrollTo({ left: 0, behavior: reduce.matches ? "auto" : "smooth" });
       });
-      col.appendChild(ul);
-      cols.appendChild(col);
+      f.appendChild(b);
+    });
+  }
+
+  function renderProducts() {
+    var track = $("#track");
+    track.textContent = "";
+    B.products.filter(function (p) { return activeCat === "all" || p.cat === activeCat; }).forEach(function (p) {
+      var li = el("li", "card");
+      var media = el("div", "card__media");
+      if (p.cutout) {
+        var img = el("img"); img.src = p.cutout; img.alt = pick(p.name); img.loading = "lazy"; img.draggable = false;
+        media.appendChild(img);
+      } else {
+        media.appendChild(drawing(p.drawing, "card__drawing"));
+        if (p.placeholder) media.appendChild(el("span", "tag", t("tag.sample")));
+      }
+      media.appendChild(el("span", "card__plinth"));
+      li.appendChild(media);
+      li.appendChild(el("p", "card__name", pick(p.name)));
+      li.appendChild(el("p", "card__desc", pick(p.desc)));
+      track.appendChild(li);
+    });
+    syncArrows();
+  }
+
+  function step() {
+    var card = $("#track .card");
+    return card ? card.getBoundingClientRect().width + 24 : 300;
+  }
+  function syncArrows() {
+    var tr = $("#track");
+    $(".js-prev").disabled = tr.scrollLeft < 4;
+    $(".js-next").disabled = tr.scrollLeft + tr.clientWidth >= tr.scrollWidth - 4;
+  }
+
+  function carousel() {
+    var track = $("#track"), rail = $("#rail"), cursor = $("#drag");
+    var behavior = function () { return reduce.matches ? "auto" : "smooth"; };
+    $(".js-prev").addEventListener("click", function () { track.scrollBy({ left: -step(), behavior: behavior() }); });
+    $(".js-next").addEventListener("click", function () { track.scrollBy({ left: step(), behavior: behavior() }); });
+    track.addEventListener("scroll", syncArrows, { passive: true });
+    track.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); track.scrollBy({ left: step(), behavior: behavior() }); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); track.scrollBy({ left: -step(), behavior: behavior() }); }
     });
 
-    var f = $("#box-feature");
-    f.textContent = "";
-    f.appendChild(picture(B.box, pick(B.box.name), "frame--feature"));
-    var body = el("div", "feature__body");
-    body.appendChild(el("h3", "feature__title", pick(B.box.name)));
-    body.appendChild(el("p", "feature__desc", pick(B.box.desc)));
-    var a = el("a", "plaque plaque--yellow js-doordash");
-    a.href = B.doordashUrl; a.target = "_blank"; a.rel = "noopener";
-    a.innerHTML = '<svg class="ico" aria-hidden="true"><use href="#i-bag"/></svg>';
-    a.appendChild(el("span", null, t("menu.boxCta")));
-    a.appendChild(el("span", "sr", t("cta.newTab")));
-    body.appendChild(a);
-    f.appendChild(body);
+    // Mouse drag-to-scroll with the "Desliza" cursor; touch keeps native swiping.
+    var fine = window.matchMedia("(hover: hover) and (pointer: fine)");
+    var down = false, startX = 0, startLeft = 0, moved = 0;
+    track.addEventListener("pointerdown", function (e) {
+      if (e.pointerType !== "mouse") return;
+      down = true; moved = 0; startX = e.clientX; startLeft = track.scrollLeft;
+      track.classList.add("is-dragging"); rail.classList.add("is-pressed");
+    });
+    window.addEventListener("pointermove", function (e) {
+      if (fine.matches) {
+        var r = rail.getBoundingClientRect();
+        cursor.style.transform = "translate(" + (e.clientX - r.left) + "px," + (e.clientY - r.top) + "px) translate(-50%,-50%)";
+      }
+      if (!down) return;
+      moved = Math.abs(e.clientX - startX);
+      track.scrollLeft = startLeft - (e.clientX - startX);
+    });
+    window.addEventListener("pointerup", function () {
+      if (!down) return;
+      down = false; track.classList.remove("is-dragging"); rail.classList.remove("is-pressed");
+    });
+    track.addEventListener("click", function (e) { if (moved > 6) { e.preventDefault(); e.stopPropagation(); } }, true);
+    rail.addEventListener("pointerenter", function (e) { if (fine.matches && e.pointerType === "mouse") rail.classList.add("is-hover"); });
+    rail.addEventListener("pointerleave", function () { rail.classList.remove("is-hover"); });
   }
 
-  function renderHero() {
-    var pane = $("#hero-pane");
-    pane.textContent = "";
-    if (B.hero.img) {
-      var img = el("img");
-      img.src = B.hero.img;
-      img.alt = pick(B.hero.alt);
-      img.fetchPriority = "high";
-      pane.appendChild(img);
-      pane.classList.remove("window__pane--art");
+  /* ── boxes, story, reviews ───────────────── */
+  function renderBox() {
+    var m = $("#box-media");
+    m.textContent = "";
+    if (B.boxPhoto.img) {
+      var img = el("img"); img.src = B.boxPhoto.img; img.alt = pick(B.boxPhoto.alt); img.loading = "lazy";
+      m.appendChild(img);
     } else {
-      pane.classList.add("window__pane--art");
-      var scene = el("div", "scene");
-      scene.setAttribute("role", "img");
-      scene.setAttribute("aria-label", t("hero.art"));
-      scene.innerHTML =
-        '<img class="scene__box" src="assets/img/art/caja.svg" alt="">' +
-        '<img class="scene__cup" src="assets/img/art/cafe-con-leche.svg" alt="">' +
-        '<img class="scene__quesito" src="assets/img/art/quesito.svg" alt="">';
-      pane.appendChild(scene);
-      pane.appendChild(el("span", "tag tag--hero", t("tag.photo")));
+      m.classList.add("is-empty");
+      m.appendChild(drawing("caja", "boxes__drawing"));
+      m.appendChild(el("span", "tag", t("tag.photo")));
     }
+    $$(".js-badge-text").forEach(function (n) { n.textContent = t("box.badge") + t("box.badge"); });
   }
 
   function renderStory() {
     var wrap = $("#story-photos");
     wrap.textContent = "";
+    var doodles = ["croissant", "cafe"];
     B.storyPhotos.forEach(function (p, i) {
-      var fig = el("figure", "snap snap--" + (i + 1) + " reveal");
+      var fig = el("figure", "photo photo--" + (i + 1) + " reveal");
+      var frame = el("div", "photo__frame");
       if (p.img) {
-        var img = el("img");
-        img.src = p.img; img.alt = pick(p.alt); img.loading = "lazy";
-        fig.appendChild(img);
+        var img = el("img"); img.src = p.img; img.alt = pick(p.alt); img.loading = "lazy";
+        frame.appendChild(img);
       } else {
-        var ph = el("div", "snap__empty");
-        ph.innerHTML = '<svg class="ico" aria-hidden="true"><use href="#i-camera"/></svg>';
-        ph.appendChild(el("span", null, pick(p.label)));
-        fig.appendChild(ph);
-        fig.appendChild(el("span", "tag", t("tag.photo")));
+        frame.classList.add("is-empty");
+        frame.appendChild(el("span", "photo__label", pick(p.label)));
+        frame.appendChild(el("span", "tag", t("tag.photo")));
       }
+      fig.appendChild(frame);
+      fig.appendChild(drawing(doodles[i % doodles.length], "photo__doodle"));
       wrap.appendChild(fig);
     });
   }
@@ -199,38 +270,38 @@
     var ul = $("#reviews-list");
     ul.textContent = "";
     B.reviews.forEach(function (r) {
-      var li = el("li", "note reveal");
+      var li = el("li", "quote reveal");
       var bq = el("blockquote");
       bq.appendChild(el("p", null, "“" + pick(r.quote) + "”"));
       li.appendChild(bq);
-      li.appendChild(el("p", "note__who", "— " + r.author));
-      if (r.placeholder) li.appendChild(el("span", "tag", t("tag.review")));
+      var who = el("p", "quote__who", r.author);
+      if (r.placeholder) { who.appendChild(document.createTextNode(" ")); who.appendChild(el("span", "tag", t("tag.review"))); }
+      li.appendChild(who);
       ul.appendChild(li);
     });
   }
 
   function renderContact() {
-    var a = B.address;
-    var addr = $("#address");
+    var a = B.address, addr = $("#address");
     addr.textContent = "";
     addr.appendChild(el("span", null, a.street));
     addr.appendChild(el("span", null, a.city + ", " + a.region + " " + a.postalCode));
     addr.appendChild(el("span", null, "Puerto Rico"));
-
     var maps = "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(B.mapsQuery);
     $$(".js-maps").forEach(function (n) { n.href = maps; });
     $$(".js-tel").forEach(function (n) { n.href = "tel:" + B.phone.tel; });
     $$(".js-phone-display").forEach(function (n) { n.textContent = B.phone.display; });
-    $$(".js-instagram").forEach(function (n) { n.href = "https://www.instagram.com/" + B.instagram + "/"; });
+    $$(".js-phone-sample").forEach(function (n) { n.hidden = !!OK.phone; });
+    $$(".js-email").forEach(function (n) { n.href = "mailto:" + B.email; n.hidden = !B.email; });
+    $$(".js-email-display").forEach(function (n) { n.textContent = B.email; });
     // No link to a handle the owner hasn't confirmed: it could belong to someone else.
-    $$(".js-instagram").forEach(function (n) { n.hidden = !OK.instagram; });
-    $$(".js-ig-handle").forEach(function (n) { n.textContent = OK.instagram ? "@" + B.instagram : ""; });
+    $$(".js-instagram").forEach(function (n) { n.href = "https://www.instagram.com/" + B.instagram + "/"; n.hidden = !OK.instagram; });
     $$(".js-address-sample").forEach(function (n) { n.hidden = !!OK.address; });
     $$(".js-doordash").forEach(function (n) { n.href = B.doordashUrl; });
     $$(".js-year").forEach(function (n) { n.textContent = new Date().getFullYear(); });
   }
 
-  /* Structured data for search engines, built from the same content. */
+  /* Structured data for search engines: only facts the owner has confirmed. */
   function renderSchema() {
     var spec = [];
     DAY_KEYS.forEach(function (k, i) {
@@ -248,14 +319,9 @@
       description: T.es["meta.desc"],
       url: location.origin + location.pathname,
       servesCuisine: ["Puerto Rican", "Bakery", "Coffee"],
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: B.address.city,
-        addressRegion: B.address.region,
-        addressCountry: B.address.country,
-      },
+      address: { "@type": "PostalAddress", addressLocality: B.address.city, addressRegion: B.address.region, addressCountry: B.address.country },
     };
-    // Only facts the owner has confirmed in content.js go to search engines.
+    if (B.email) data.email = B.email;
     if (OK.address) { data.address.streetAddress = B.address.street; data.address.postalCode = B.address.postalCode; }
     if (OK.phone) data.telephone = B.phone.tel;
     if (OK.hours) data.openingHoursSpecification = spec;
@@ -285,55 +351,68 @@
     $$(".lang__btn").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.lang === lang)); });
     var og = $('meta[property="og:locale"]');
     if (og) og.content = lang === "en" ? "en_US" : "es_PR";
-    renderHero(); renderMenu(); renderStory(); renderReviews(); renderHours(); renderStatus(); renderContact();
+    renderHero(); renderSignature(); renderFilters(); renderProducts(); renderBox(); renderStory(); renderReviews();
+    renderHours(); renderStatus(); renderContact();
     observeReveals();
     storage(function (s) { s.setItem("bb-lang", lang); });
   }
 
-  /* ── motion: boards settle in once; content is visible without JS ── */
+  /* ── motion ──────────────────────────────── */
+  // Sections rise the last few px into place; content is never hidden.
   var io = null;
-  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   function observeReveals() {
     if (reduce.matches || !("IntersectionObserver" in window)) return;
     if (!io) {
       io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
-        });
+        entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } });
       }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
     }
     $$(".reveal:not(.is-in)").forEach(function (n) {
-      var r = n.getBoundingClientRect();
-      if (r.top < window.innerHeight) { n.classList.add("is-in"); return; }
+      if (n.getBoundingClientRect().top < window.innerHeight) { n.classList.add("is-in"); return; }
       n.classList.add("is-armed");
       io.observe(n);
     });
   }
 
-  /* ── phone dock appears once the storefront actions scroll away ── */
+  // Signature moment: the hero pastry lifts off the page a little faster than the letters.
+  function heroLift() {
+    var art = $("#hero-art"), word = $(".hero__word");
+    if (!art || !word) return;
+    var ticking = false;
+    function frame() {
+      ticking = false;
+      if (reduce.matches) { art.style.transform = ""; word.style.transform = ""; return; }
+      var y = Math.min(window.scrollY, window.innerHeight);
+      art.style.transform = "translate3d(0," + (-y * 0.22) + "px,0) rotate(" + (-y * 0.012) + "deg)";
+      word.style.transform = "translate3d(0," + (y * 0.08) + "px,0)";
+    }
+    window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
+    frame();
+  }
+
+  /* ── phone dock appears once the hero actions scroll away ── */
   function dock() {
-    var d = $("#dock"), target = $(".counter__actions");
+    var d = $("#dock"), target = $(".hero__actions");
     if (!("IntersectionObserver" in window) || !d || !target) return;
-    var visitSeen = false, heroGone = false;
+    var endSeen = false, heroGone = false;
     function sync() {
-      var show = heroGone && !visitSeen;
+      var show = heroGone && !endSeen;
       d.classList.toggle("is-shown", show);
       d.setAttribute("aria-hidden", String(!show));
       $$("a", d).forEach(function (a) { a.tabIndex = show ? 0 : -1; });
     }
     new IntersectionObserver(function (e) { heroGone = !e[0].isIntersecting && e[0].boundingClientRect.top < 0; sync(); }).observe(target);
-    new IntersectionObserver(function (e) { visitSeen = e.some(function (x) { return x.isIntersecting; }); sync(); }, { threshold: 0.15 })
-      .observe($(".close"));
+    new IntersectionObserver(function (e) { endSeen = e.some(function (x) { return x.isIntersecting; }); sync(); }, { threshold: 0.1 })
+      .observe($("#visitanos"));
   }
 
   /* ── boot ───────────────────────────────── */
   document.documentElement.classList.add("js");
-  $$(".lang__btn").forEach(function (b) {
-    b.addEventListener("click", function () { applyLang(b.dataset.lang); });
-  });
-  var saved = storage(function (s) { return s.getItem("bb-lang"); });
-  applyLang(saved || "es");
+  $$(".lang__btn").forEach(function (b) { b.addEventListener("click", function () { applyLang(b.dataset.lang); }); });
+  applyLang(storage(function (s) { return s.getItem("bb-lang"); }) || "es");
+  carousel();
   renderSchema();
+  heroLift();
   dock();
   setInterval(renderStatus, 30000);
   document.addEventListener("visibilitychange", function () { if (!document.hidden) renderStatus(); });
