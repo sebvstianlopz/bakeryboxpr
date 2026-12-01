@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200"><title>Caja surtida (ilustración de ejemplo)</title>
+<ellipse cx="120" cy="176" rx="100" ry="12" fill="#13706A" opacity=".25"/>
+<path d="M40 60l40-34h120l-40 34z" fill="#F7B6C2" stroke="#1E140F" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M28 92h184v72c0 6-4 10-10 10H38c-6 0-10-4-10-10z" fill="#FBF8F1" stroke="#1E140F" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M28 92l18-32h148l18 32z" fill="#3A2216" stroke="#1E140F" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<g stroke="#1E140F" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><circle cx="70" cy="86" r="20" fill="#E7A24A"/><rect x="96" y="70" width="48" height="28" rx="13" fill="#D98A34"/><circle cx="170" cy="86" r="20" fill="#9A4512"/></g>
+<g fill="#fff" stroke="#1E140F" stroke-width="1.2"><circle cx="64" cy="80" r="3"/><circle cx="76" cy="90" r="3"/><circle cx="70" cy="76" r="2"/></g>
+<path d="M28 116h184" stroke="#D9311E" stroke-width="10"/><path d="M28 116h184" stroke="#FBF8F1" stroke-width="10" stroke-dasharray="8 8"/>
+<path d="M120 96v78" stroke="#D9311E" stroke-width="10"/><path d="M120 96v78" stroke="#FBF8F1" stroke-width="10" stroke-dasharray="8 8"/>
+<path d="M120 116c-22-20-34-6-20 2zM120 116c22-20 34-6 20 2z" fill="#D9311E" stroke="#1E140F" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="120" cy="116" r="6" fill="#D9311E" stroke="#1E140F" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M28 92h184v72c0 6-4 10-10 10H38c-6 0-10-4-10-10z" fill="none" stroke="#1E140F" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="74" cy="146" r="15" fill="#F6C02E" stroke="#1E140F" stroke-width="4"/><circle cx="74" cy="146" r="9" fill="none" stroke="#D9311E" stroke-width="2.5"/><circle cx="166" cy="146" r="15" fill="#F6C02E" stroke="#1E140F" stroke-width="4"/><circle cx="166" cy="146" r="9" fill="none" stroke="#D9311E" stroke-width="2.5"/>
+</svg>
