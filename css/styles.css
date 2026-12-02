@@ -333,7 +333,7 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px
 .boxes__drawing { width: 52%; }
 .badge {
   position: absolute; right: -2.25rem; top: -2.75rem; width: clamp(7.5rem, 11vw, 9.75rem); aspect-ratio: 1;
-  border-radius: 50%; background: var(--caramel); display: grid; place-items: center;
+  border-radius: 50%; background: var(--caramel); color: var(--ink); display: grid; place-items: center;
 }
 .badge__ring { position: absolute; inset: 0; width: 100%; height: 100%; }
 .badge__text { font: 600 11.5px var(--f-sans); letter-spacing: .22em; text-transform: uppercase; fill: var(--ink); }
@@ -341,7 +341,7 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px
 @media (prefers-reduced-motion: no-preference) { .badge__ring { animation: spin 26s linear infinite; } }
 @keyframes spin { to { transform: rotate(360deg); } }
 .badge__mark {
-  display: grid; align-content: end; width: 22%; aspect-ratio: 1; padding: 0 0 4% 7%;
+  display: grid; align-content: center; width: 26%; aspect-ratio: 1; padding: 8% 8% 8% 11%;
   border: 1.4px solid var(--ink); color: var(--ink);
   font: 400 clamp(.5rem, .75vw, .62rem)/1.05 var(--f-serif);
 }
