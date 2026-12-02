@@ -205,7 +205,12 @@
         $$(".chip--filter", f).forEach(function (x) { x.setAttribute("aria-pressed", String(x.dataset.cat === activeCat)); });
         var swap = function () { renderProducts(); $("#track").scrollLeft = 0; };
         // cards that stay glide to their new places; the rest fade (cross-fade where unsupported)
-        if (document.startViewTransition && !reduce.matches) document.startViewTransition(swap);
+        // if the cards are still being dealt in, finish that and just swap (a glide from half-faded cards would dip)
+        var rail = $("#rail");
+        var dealing = !rail.classList.contains("is-in") ||
+          $$("#track .card").some(function (c) { return c.getAnimations && c.getAnimations().length; });
+        if (dealing) rail.classList.add("is-in");
+        if (document.startViewTransition && !reduce.matches && !dealing) document.startViewTransition(swap);
         else { swap(); }
       });
       f.appendChild(b);

@@ -605,7 +605,6 @@ main { position: relative; z-index: 1; background: var(--cream); }
 .drawing__svg { display: block; width: 100%; height: 100%; overflow: visible; }
 /* placeholders draw themselves the first time they're seen */
 .draw--draw .drawing__svg * { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
-.draw--draw.is-live .drawing__svg * { animation: draw-in 1.7s cubic-bezier(.45, 0, .2, 1) forwards calc(var(--k, 0) * 110ms); }
 @keyframes draw-in { 0% { stroke-dashoffset: 1; opacity: 0; } 6% { opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 1; } }
 /* the café's steam rises, fades and rises again */
 .draw--steam .steam { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; animation: steam 4.8s ease-in-out infinite calc(var(--w, 0) * .75s); }
@@ -620,8 +619,8 @@ main { position: relative; z-index: 1; background: var(--cream); }
 .js .menu__head.is-armed { transform: none; }
 .js .menu__head.is-armed .rule { transform: scaleX(0); transform-origin: 0 50%; }
 .js .menu__head.is-armed .menu__nav { opacity: 0; }
-.js .menu__head.is-armed.is-in .rule { transform: none; transition: transform 1.3s var(--ease-out) .15s; }
-.js .menu__head.is-armed.is-in .menu__nav { opacity: 1; transition: opacity .6s ease .7s; }
+.js .menu__head.is-armed.is-in .rule { transform: none; transition: transform .9s var(--ease-out) .1s; }
+.js .menu__head.is-armed.is-in .menu__nav { opacity: 1; transition: opacity .4s ease .5s; }
 
 /* Drag: cards lean into the drag a degree or two and settle back */
 .track { --tilt: 0; }
@@ -633,8 +632,6 @@ main { position: relative; z-index: 1; background: var(--cream); }
 .js .deal.is-armed.is-in .track.is-dragging .card { transition: transform 1s var(--ease-out), opacity .8s ease, rotate .18s linear; }
 .drag { transition: opacity .25s, scale .2s var(--ease-out); }
 
-/* Cajas: the heading and pill follow the photo */
-.js .boxes__copy.is-armed.is-in { transition-delay: .25s; }
 
 /* La magia pull line: word by word */
 .js .words.is-armed { transform: none; }
@@ -685,7 +682,8 @@ main { position: relative; z-index: 1; background: var(--cream); }
 .js .boxes__media.is-armed.is-in .boxes__photo > img, .js .boxes__media.is-armed.is-in .boxes__photo > .drawing { transform: none; transition: transform 1.2s var(--ease-out); }
 .js .boxes__media.is-armed .badge { opacity: 0; scale: .82; }
 .js .boxes__media.is-armed.is-in .badge { opacity: 1; scale: 1; transition: opacity .45s ease .7s, scale .6s var(--ease-out) .7s; }
-.js .boxes__copy.is-armed.is-in { transition-delay: .45s; }
+.js .boxes__copy.is-armed { opacity: 0; }
+.js .boxes__copy.is-armed.is-in { opacity: 1; transition: opacity .6s ease .45s, transform 1s var(--ease-out) .45s; }
 
 /* Live drawings: about one second, stagger capped */
 .draw--draw.is-live .drawing__svg * { animation: draw-in .95s cubic-bezier(.45, 0, .2, 1) forwards calc(min(var(--k, 0), 4) * 50ms); }
