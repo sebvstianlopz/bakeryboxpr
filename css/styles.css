@@ -154,8 +154,13 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px
 /* the pastry sits in the gap between the two words and just overlaps their edges, like the references' cutouts */
 .hero__stage { --art: clamp(11rem, 25vw, 24rem); grid-row: 2; align-self: center; justify-self: center; position: relative; }
 /* the cake photo is the hero: wider than the drawing, and it sits a little over both words */
-.hero__stage:has(.is-cake) { --art: clamp(18rem, 34vw, 36rem); }
-.hero__stage:has(.is-cake) .hero__word { column-gap: calc(var(--art) * .8); }
+/* Desktop: one centred line, the cake dead centre on top of it (it covers the middle letters,
+   which the halves reveal as the cake breaks on scroll). Phones stack the words instead. */
+@media (min-width: 761px) {
+  .hero__stage:has(.is-cake) { --art: clamp(20rem, 36vw, 40rem); }
+  .hero__stage:has(.is-cake) .hero__word { column-gap: .22em; font-size: clamp(4rem, 14vw, 15rem); }
+  .hero__stage:has(.is-cake) .hero__art { left: 50%; }
+}
 .hero__word {
   position: relative; z-index: 1;
   display: flex; column-gap: calc(var(--art) * .8); margin: 0;

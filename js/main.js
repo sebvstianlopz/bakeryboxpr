@@ -572,6 +572,8 @@
   function placeHeroArt() {
     var stage = $(".hero__stage"), lines = $$(".hero__line");
     if (!stage || lines.length < 2) return;
+    // the cake photo sits dead centre over the wordmark (CSS); only the drawing placeholder follows the gap
+    if ($("#hero-art.is-cake")) { stage.style.removeProperty("--gap-x"); return; }
     var s = stage.getBoundingClientRect(), a = lines[0].getBoundingClientRect(), b = lines[1].getBoundingClientRect();
     if (b.left > a.right) stage.style.setProperty("--gap-x", ((a.right + b.left) / 2 - s.left) + "px");
     else stage.style.removeProperty("--gap-x"); // stacked (phones): centred by CSS
