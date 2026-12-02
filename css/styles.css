@@ -152,6 +152,9 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px
 .hero__corner--r { position: absolute; right: 0; top: 0; text-align: right; }
 /* the pastry sits in the gap between the two words and just overlaps their edges, like the references' cutouts */
 .hero__stage { --art: clamp(11rem, 25vw, 24rem); grid-row: 2; align-self: center; justify-self: center; position: relative; }
+/* the cake photo is the hero: wider than the drawing, and it sits a little over both words */
+.hero__stage:has(.is-cake) { --art: clamp(18rem, 34vw, 36rem); }
+.hero__stage:has(.is-cake) .hero__word { column-gap: calc(var(--art) * .8); }
 .hero__word {
   position: relative; z-index: 1;
   display: flex; column-gap: calc(var(--art) * .8); margin: 0;
@@ -165,6 +168,33 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px
   color: var(--brown); will-change: transform; pointer-events: none;
 }
 .hero__cutout { width: 100%; height: auto; filter: drop-shadow(0 28px 30px rgba(36, 22, 15, .28)); }
+
+/* ── The cake that breaks in half on scroll ──
+   --p (set by main.js) runs 0 → 1 over the first half of the hero.
+   0: the halves are pushed together into one whole cake, crumbs hidden.
+   1: the halves have pulled apart and tipped outward; the crumbs have fallen out of the gap. */
+.hero__art.is-cake { --close: 1.9%; --spread: 9%; }
+.cake { position: relative; aspect-ratio: var(--ratio, 1.65); }
+.cake img { position: absolute; inset: 0; width: 100%; height: 100%; user-select: none; }
+.cake__left, .cake__right { filter: drop-shadow(0 22px 22px rgba(36, 22, 15, .26)); will-change: transform; }
+.cake__left {
+  transform-origin: 72% 92%;
+  transform: translateX(calc(var(--close) * (1 - var(--p, 0)) - var(--spread) * var(--p, 0))) translateY(calc(2.5% * var(--p, 0))) rotate(calc(-7deg * var(--p, 0)));
+}
+.cake__right {
+  transform-origin: 28% 92%;
+  transform: translateX(calc(var(--close) * -1 * (1 - var(--p, 0)) + var(--spread) * var(--p, 0))) translateY(calc(2.5% * var(--p, 0))) rotate(calc(7deg * var(--p, 0)));
+}
+.cake__crumbs {
+  opacity: clamp(0, (var(--p, 0) - .1) * 2.6, 1);
+  transform: translateY(calc(14% * var(--p, 0))) scale(calc(.85 + .15 * var(--p, 0)));
+  transform-origin: 50% 40%;
+}
+/* reduced motion: the cake rests exactly as photographed, already broken */
+@media (prefers-reduced-motion: reduce) {
+  .cake img { transform: none !important; }
+  .cake__crumbs { opacity: 1; }
+}
 .hero__drawing { width: 100%; }
 /* a placeholder drawing sits on a cream silhouette, so it covers the letters the way a cutout photo will */
 .hero__fill { position: absolute; inset: 0; color: var(--cream); }
@@ -393,6 +423,9 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px
   .hero__corner { text-align: center; padding-bottom: 0; }
   .hero__corner--r { position: static; text-align: center; padding-top: .35rem; }
   .hero__stage { --art: 38vw; padding: 1.5rem 0 1.75rem; }
+  .hero__stage:has(.is-cake) { --art: 78vw; }
+  .hero__stage:has(.is-cake) .hero__word { row-gap: calc(var(--art) * .5); }
+  .hero__art.is-cake { --spread: 6%; }
   /* on phones the words stack and the pastry sits between them */
   .hero__word { flex-direction: column; align-items: center; row-gap: calc(var(--art) * .95); font-size: clamp(3.6rem, 23vw, 8rem); line-height: .9; }
   .hero__art { top: 50%; translate: -50% -58%; }

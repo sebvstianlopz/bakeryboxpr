@@ -103,7 +103,20 @@
   function renderHero() {
     var art = $("#hero-art");
     art.textContent = "";
-    if (B.hero.cutout) {
+    art.classList.toggle("is-cake", !!B.hero.split);
+    if (B.hero.split) {
+      var sp = B.hero.split, cake = el("div", "cake");
+      cake.setAttribute("role", "img");
+      cake.setAttribute("aria-label", pick(B.hero.alt));
+      cake.style.setProperty("--ratio", sp.ratio);
+      ["crumbs", "left", "right"].forEach(function (k) {
+        var im = el("img", "cake__" + k);
+        im.src = sp[k]; im.alt = ""; im.draggable = false; im.decoding = "async";
+        if (k !== "crumbs") im.fetchPriority = "high";
+        cake.appendChild(im);
+      });
+      art.appendChild(cake);
+    } else if (B.hero.cutout) {
       var img = el("img", "hero__cutout");
       img.src = B.hero.cutout; img.alt = pick(B.hero.alt); img.fetchPriority = "high"; img.decoding = "async";
       art.appendChild(img);
@@ -383,15 +396,26 @@
   }
 
   // Signature moment: the hero pastry lifts off the page a little faster than the letters.
+  // With the cake photo, the same scroll also breaks it: --p runs 0 (whole) → 1 (split apart).
   function heroLift() {
-    var art = $("#hero-art"), word = $(".hero__word");
+    var art = $("#hero-art"), word = $(".hero__word"), frameEl = $(".hero__frame");
     if (!art || !word) return;
     var ticking = false;
     function frame() {
       ticking = false;
-      if (reduce.matches) { art.style.transform = ""; word.style.transform = ""; return; }
+      if (reduce.matches) { art.style.transform = ""; word.style.transform = ""; art.style.removeProperty("--p"); return; }
       var y = Math.min(window.scrollY, window.innerHeight);
-      art.style.transform = "translate3d(0," + (-y * 0.22) + "px,0) rotate(" + (-y * 0.012) + "deg)";
+      var cake = art.classList.contains("is-cake");
+      var span = Math.max(frameEl ? frameEl.offsetHeight * 0.45 : 360, 220);
+      var p = Math.min(Math.max(window.scrollY / span, 0), 1);
+      art.style.setProperty("--p", (1 - Math.pow(1 - p, 2)).toFixed(4));   // ease-out: the crack comes fast, then settles
+      // the cake trails the scroll (moves down a little) so it stays in view while it breaks;
+      // the drawing placeholder lifts off instead
+      // (on phones the words are stacked around the cake, so it moves with them)
+      var trail = window.innerWidth <= 760 ? 0.08 : 0.32;
+      art.style.transform = cake
+        ? "translate3d(0," + (y * trail) + "px,0)"
+        : "translate3d(0," + (-y * 0.22) + "px,0) rotate(" + (-y * 0.012) + "deg)";
       word.style.transform = "translate3d(0," + (y * 0.08) + "px,0)";
     }
     window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });

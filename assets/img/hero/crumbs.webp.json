@@ -1,0 +1,4 @@
+{
+  "prompt": "Origin: owner-supplied photo (assets/img/hero/source.webp, split chocolate cake with strawberries on cream). Background removed and cut into left/right/crumbs layers by assets/img/hero/cut.py (quadratic background model, soft alpha, colour decontamination, connected components). Layer: crumbs.",
+  "createdAt": "2026-12-02T02:40:37.462Z"
+}

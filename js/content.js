@@ -68,9 +68,21 @@ window.BAKERY = {
 
   // The big pastry that floats over BAKERY BOX at the top. Transparent PNG, ~2000px wide.
   hero: {
-    cutout: "",                               // e.g. "assets/img/hero.png"
+    // The cake that breaks in half as you scroll: three transparent layers cut from one photo
+    // (assets/img/hero/source.webp, re-cut with assets/img/hero/cut.py). To use a single
+    // un-split cutout instead, set `split: null` and put its path in `cutout`.
+    split: {
+      left: "assets/img/hero/left.webp",
+      right: "assets/img/hero/right.webp",
+      crumbs: "assets/img/hero/crumbs.webp",
+      ratio: 1121 / 678,                      // width / height of the layers
+    },
+    cutout: "",
     drawing: "caja",
-    alt: { es: "", en: "" },                  // describe the photo, e.g. "Caja abierta con quesitos y mallorcas"
+    alt: {
+      es: "Pastel de chocolate con fresas y crema de chocolate, partido por la mitad",
+      en: "Chocolate cake with strawberries and chocolate cream, broken in half",
+    },
   },
 
   // The featured item in the brown "statement" band, with its little spec sheet.

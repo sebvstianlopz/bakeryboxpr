@@ -53,7 +53,7 @@ hours, address, phone, instagram, doordash
 
 | Slot in `content.js` | What to send | Format |
 |---|---|---|
-| `hero.cutout` | Your star item, background removed | Transparent PNG, ~2000px wide |
+| `hero.split` | Done: the split chocolate cake. It joins into one cake at the top and breaks in half as you scroll | Three layers in `assets/img/hero/`, cut from `source.webp` by `cut.py` |
 | `signature.cutout` and each `products[].cutout` | Best sellers, background removed | Transparent PNG, ~1200×1200 |
 | `boxPhoto.img` | An open assorted box | Photo, ~1600×1200 |
 | `storyPhotos[].img` | Your team, your shop | Photo, 4:5, ~1600px tall |
@@ -81,6 +81,23 @@ assets/fonts/         self-hosted fonts (Bodoni Moda, Hanken Grotesk)
 assets/img/           drawings, favicon, social-share image (your photos go here too)
 PRODUCT.md            what the site is for (product notes)
 ```
+
+### Changing the hero cake
+The hero's three layers (left half, right half, crumbs) are cut from one photo.
+
+To use a different split pastry:
+1. Shoot it on a plain light background, already split with a gap between the halves.
+2. Replace `assets/img/hero/source.webp` with the new photo.
+3. Run:
+
+   ```bash
+   python3 assets/img/hero/cut.py assets/img/hero/source.webp assets/img/hero
+   ```
+
+   This needs Python with Pillow, NumPy and SciPy.
+4. Convert the PNGs it writes to WebP, or point `hero.split` in `content.js` at the PNGs.
+
+To use a single, unsplit cutout instead, set `split: null` and fill in `cutout`.
 
 ## Good to know
 - **Search engines:** the page builds `Bakery` structured data from `content.js`. Only details marked `true` under `confirmed` are included.
