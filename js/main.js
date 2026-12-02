@@ -89,6 +89,7 @@
       var h = B.hours[DAY_KEYS[d]];
       var tr = el("tr");
       tr.dataset.day = d;
+      tr.style.setProperty("--r", tbody.children.length);
       if (d === today) tr.className = "is-today";
       var th = el("th", null, t("days")[d]);
       th.scope = "row";
@@ -146,6 +147,7 @@
     var dl = el("dl", "specs");
     s.specs.forEach(function (sp) {
       var row = el("div", "specs__row");
+      row.style.setProperty("--r", dl.children.length);
       row.appendChild(el("dt", null, pick(sp.label)));
       row.appendChild(el("dd", null, pick(sp.value)));
       dl.appendChild(row);
@@ -167,8 +169,10 @@
       b.addEventListener("click", function () {
         activeCat = c.id;
         $$(".chip--filter", f).forEach(function (x) { x.setAttribute("aria-pressed", String(x.dataset.cat === activeCat)); });
-        renderProducts();
-        $("#track").scrollTo({ left: 0, behavior: reduce.matches ? "auto" : "smooth" });
+        var swap = function () { renderProducts(); $("#track").scrollLeft = 0; };
+        // cards that stay glide to their new places; the rest fade (cross-fade where unsupported)
+        if (document.startViewTransition && !reduce.matches) document.startViewTransition(swap);
+        else { swap(); }
       });
       f.appendChild(b);
     });
@@ -180,6 +184,7 @@
     B.products.filter(function (p) { return activeCat === "all" || p.cat === activeCat; }).forEach(function (p, i) {
       var li = el("li", "card");
       li.style.setProperty("--i", i);
+      li.style.viewTransitionName = "card-" + B.products.indexOf(p);
       var media = el("div", "card__media");
       if (p.cutout) {
         var img = el("img"); img.src = p.cutout; img.alt = pick(p.name); img.loading = "lazy"; img.draggable = false;
@@ -427,6 +432,26 @@
     }).observe(badge);
   }
 
+  // Top bar settles once the hero is behind you: smaller, solid cream, hairline.
+  function barSettle() {
+    var bar = $(".topbar"), hero = $(".hero");
+    if (!bar || !hero) return;
+    fx.push(function (y) { bar.classList.toggle("is-settled", y > hero.offsetHeight * 0.6); });
+  }
+
+  // Story photos sit at two depths; the image inside each frame drifts slowly.
+  function storyDepth() {
+    fx.push(function (y, vh) {
+      if (reduce.matches) return;
+      $$(".photo").forEach(function (f) {
+        var r = f.getBoundingClientRect();
+        if (r.bottom < -100 || r.top > vh + 100) return;
+        var d = ((r.top + r.height / 2) - vh / 2) / vh;      // -1 .. 1 around the viewport centre
+        f.style.setProperty("--d", Math.max(-1.2, Math.min(1.2, d)).toFixed(3));
+      });
+    });
+  }
+
   // Footer curtain: the page lifts off the big wordmark; its letters rise as it's uncovered.
   function footerCurtain() {
     var foot = $(".footer"), main = $("main"), word = $(".footer__word");
@@ -560,6 +585,8 @@
   boxReveal();
   badgeSpin();
   footerCurtain();
+  barSettle();
+  storyDepth();
   runFx();
   dock();
   setInterval(renderStatus, 30000);
