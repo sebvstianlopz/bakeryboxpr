@@ -116,14 +116,13 @@
     <section class="band band--brown boxes" aria-labelledby="box-title">
       <div class="boxes__media reveal">
         <div class="boxes__photo" id="box-media"><!-- photo or drawing, from content.js --></div>
-        <svg class="badge" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
-          <defs><path id="badge-ring" d="M100 100m-72 0a72 72 0 1 1 144 0a72 72 0 1 1-144 0"/></defs>
-          <circle cx="100" cy="100" r="98" class="badge__disc"/>
-          <g class="badge__spin"><text class="badge__text"><textPath href="#badge-ring" class="js-badge-text">Ordena tu caja · DoorDash · Bakery Box · </textPath></text></g>
-          <rect x="78" y="78" width="44" height="44" class="badge__mark"/>
-          <text x="100" y="98" class="badge__word">Bakery</text>
-          <text x="100" y="114" class="badge__word">Box</text>
-        </svg>
+        <div class="badge" aria-hidden="true">
+          <svg class="badge__ring" viewBox="0 0 200 200" focusable="false">
+            <defs><path id="badge-ring" d="M100 100m-72 0a72 72 0 1 1 144 0a72 72 0 1 1-144 0"/></defs>
+            <text class="badge__text"><textPath href="#badge-ring" class="js-badge-text">Ordena tu caja · DoorDash · Bakery Box · </textPath></text>
+          </svg>
+          <span class="badge__mark"><span>Bakery</span><span>Box</span></span>
+        </div>
       </div>
       <div class="boxes__copy reveal">
         <h2 class="h2" id="box-title"><span data-i18n="box.titleA">Una caja </span><em data-i18n="box.titleEm">para compartir</em></h2>

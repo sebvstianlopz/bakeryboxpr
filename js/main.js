@@ -72,7 +72,7 @@
         });
         holder.classList.add("is-inline", "draw--" + mode);
         holder.appendChild(svg);
-        if (mode === "draw" && "IntersectionObserver" in window) {
+        if ("IntersectionObserver" in window) {   // both modes start when first seen
           var ob = new IntersectionObserver(function (e) {
             if (e[0].isIntersecting) { holder.classList.add("is-live"); ob.disconnect(); }
           }, { threshold: 0.35 });
@@ -419,19 +419,23 @@
     renderHero(); renderSignature(); renderFilters(); renderProducts(); renderBox(); renderStory(); renderReviews();
     renderHours(); renderStatus(); renderContact();
     splitAll();
+    refreshCache();
     observeReveals();
     storage(function (s) { s.setItem("bb-lang", lang); });
   }
 
   /* ── motion ──────────────────────────────── */
-  // One shared scroll loop: every scroll-linked effect registers a function here and
-  // they all run in the same animation frame (reading layout first, then writing CSS vars).
+  // One shared scroll loop. Each effect is a "read" function: it measures layout and returns a
+  // "write" function. All reads run first, then all writes, so the frame never forces layout twice.
   var fx = [];
   var fxQueued = false;
+  var writes = [];
   function runFx() {
     fxQueued = false;
     var y = window.scrollY, vh = window.innerHeight;
-    for (var i = 0; i < fx.length; i++) fx[i](y, vh);
+    writes.length = 0;
+    for (var i = 0; i < fx.length; i++) { var w = fx[i](y, vh); if (w) writes.push(w); }
+    for (var j = 0; j < writes.length; j++) writes[j]();
   }
   function queueFx() { if (!fxQueued) { fxQueued = true; requestAnimationFrame(runFx); } }
   window.addEventListener("scroll", queueFx, { passive: true });
@@ -440,75 +444,53 @@
   // 0 when the element's top is at `from` (fraction of the viewport), 1 when it reaches `to`
   function travel(el, vh, from, to) { return clamp01((vh * from - el.getBoundingClientRect().top) / (vh * (from - to))); }
 
+  // Lists that re-render on a language switch are cached here and refreshed by applyLang.
+  var cache = { photos: [], quotes: [] };
+  function refreshCache() { cache.photos = $$(".photo"); cache.quotes = $$(".quote"); }
+
   // Brown bands open like a box lid: inset, round-cornered → full width.
+  // (Not the first band: it sits right under the hero, where the cake is already moving.)
   function bandLids() {
-    var bands = $$(".band--brown");
+    var bands = $$(".band--brown").filter(function (b) { return !b.classList.contains("statement"); });
     fx.push(function (y, vh) {
-      if (reduce.matches) return;
-      bands.forEach(function (b) { b.style.setProperty("--lid", travel(b, vh, 1, 0.62).toFixed(3)); });
+      if (reduce.matches) return null;
+      var ps = bands.map(function (b) { return travel(b, vh, 1, 0.62).toFixed(3); });
+      return function () { bands.forEach(function (b, i) { b.style.setProperty("--lid", ps[i]); }); };
     });
   }
 
-  // The box photo is uncovered top-down while the image settles from a slight zoom.
-  function boxReveal() {
-    var photo = $("#box-media");
-    if (!photo) return;
-    fx.push(function (y, vh) {
-      if (reduce.matches) return;
-      var p = travel(photo, vh, 0.95, 0.4);
-      photo.style.setProperty("--open", (1 - Math.pow(1 - p, 3)).toFixed(3));
-    });
-  }
-
-  // The badge idles slowly, spins faster while the page is scrolling, then eases back.
-  function badgeSpin() {
-    var g = $(".badge__spin"), badge = $(".badge");
-    if (!g || !badge || reduce.matches || !("IntersectionObserver" in window)) return;
-    g.classList.add("is-js");
-    var angle = 0, speed = 0, lastY = window.scrollY, visible = false, raf = 0;
-    function loop() {
-      var y = window.scrollY, dy = Math.abs(y - lastY); lastY = y;
-      speed += (Math.min(dy, 60) * 0.045 - speed) * 0.08;    // smoothed, capped
-      angle = (angle + 0.23 + speed) % 360;                   // 0.23°/frame ≈ one turn every 26s at rest
-      g.style.transform = "rotate(" + angle.toFixed(2) + "deg)";
-      raf = visible ? requestAnimationFrame(loop) : 0;
-    }
-    new IntersectionObserver(function (e) {
-      visible = e[0].isIntersecting;
-      if (visible && !raf) { lastY = window.scrollY; raf = requestAnimationFrame(loop); }
-    }).observe(badge);
-  }
-
-  // Top bar settles once the hero is behind you: smaller, solid cream, hairline.
+  // Top bar settles once the hero is behind you: smaller logo, solid cream, hairline.
   function barSettle() {
     var bar = $(".topbar"), hero = $(".hero");
     if (!bar || !hero) return;
-    fx.push(function (y) { bar.classList.toggle("is-settled", y > hero.offsetHeight * 0.6); });
+    fx.push(function (y) {
+      var on = y > hero.offsetHeight * 0.6;
+      return function () { bar.classList.toggle("is-settled", on); };
+    });
   }
 
   // Story photos sit at two depths; the image inside each frame drifts slowly.
   function storyDepth() {
     fx.push(function (y, vh) {
-      if (reduce.matches) return;
-      $$(".photo").forEach(function (f) {
+      if (reduce.matches) return null;
+      var vals = cache.photos.map(function (f) {
         var r = f.getBoundingClientRect();
-        if (r.bottom < -100 || r.top > vh + 100) return;
-        var d = ((r.top + r.height / 2) - vh / 2) / vh;      // -1 .. 1 around the viewport centre
-        f.style.setProperty("--d", Math.max(-1.2, Math.min(1.2, d)).toFixed(3));
+        if (r.bottom < -100 || r.top > vh + 100) return null;
+        return Math.max(-1.2, Math.min(1.2, ((r.top + r.height / 2) - vh / 2) / vh)).toFixed(3);   // -1 .. 1 around the centre
       });
+      return function () { cache.photos.forEach(function (f, i) { if (vals[i] !== null) f.style.setProperty("--d", vals[i]); }); };
     });
   }
 
   // When the reviews stack (phones), the quote nearest the middle of the screen reads strongest.
   function reviewFocus() {
-    var quotes = function () { return $$(".quote"); };
     fx.push(function (y, vh) {
-      if (reduce.matches || window.innerWidth > 760) return;
-      quotes().forEach(function (q) {
+      if (reduce.matches || window.innerWidth > 760) return null;
+      var vals = cache.quotes.map(function (q) {
         var r = q.getBoundingClientRect();
-        var dist = Math.abs(r.top + r.height / 2 - vh * 0.5) / (vh * 0.45);
-        q.style.setProperty("--focus", (1 - clamp01(dist)).toFixed(3));
+        return (1 - clamp01(Math.abs(r.top + r.height / 2 - vh * 0.5) / (vh * 0.45))).toFixed(3);
       });
+      return function () { cache.quotes.forEach(function (q, i) { q.style.setProperty("--focus", vals[i]); }); };
     });
   }
 
@@ -525,9 +507,9 @@
       word.dataset.split = "1";
     }
     fx.push(function (y, vh) {
-      if (reduce.matches) { foot.style.removeProperty("--fp"); return; }
-      var shown = vh - main.getBoundingClientRect().bottom;
-      foot.style.setProperty("--fp", clamp01(shown / Math.max(foot.offsetHeight, 1)).toFixed(3));
+      if (reduce.matches) return function () { foot.style.removeProperty("--fp"); };
+      var fp = clamp01((vh - main.getBoundingClientRect().bottom) / Math.max(foot.offsetHeight, 1)).toFixed(3);
+      return function () { foot.style.setProperty("--fp", fp); };
     });
   }
 
@@ -595,25 +577,24 @@
   function heroLift() {
     var art = $("#hero-art"), word = $(".hero__word"), frameEl = $(".hero__frame");
     if (!art || !word) return;
-    var ticking = false;
-    function frame() {
-      ticking = false;
-      if (reduce.matches) { art.style.transform = ""; word.style.transform = ""; art.style.removeProperty("--p"); return; }
-      var y = Math.min(window.scrollY, window.innerHeight);
+    fx.push(function (sy, vh) {
+      if (reduce.matches) return function () { art.style.transform = ""; word.style.transform = ""; art.style.removeProperty("--p"); };
+      if (sy > vh * 1.5) return null;                                    // hero long gone: nothing to do
+      var y = Math.min(sy, vh);
       var cake = art.classList.contains("is-cake");
       var span = Math.max(frameEl ? frameEl.offsetHeight * 0.45 : 360, 220);
-      var p = Math.min(Math.max(window.scrollY / span, 0), 1);
-      art.style.setProperty("--p", (1 - Math.pow(1 - p, 2)).toFixed(4));   // ease-out: the crack comes fast, then settles
+      var p = clamp01(sy / span);
+      var eased = (1 - Math.pow(1 - p, 2)).toFixed(4);                   // ease-out: the crack comes fast, then settles
       // the cake trails the scroll (moves down a little) so it stays in view while it breaks;
       // the drawing placeholder lifts off instead
       // (on phones the words are stacked around the cake, so it moves with them)
       var trail = window.innerWidth <= 760 ? 0.08 : 0.32;
-      art.style.transform = cake
+      var artT = cake
         ? "translate3d(0," + (y * trail) + "px,0)"
         : "translate3d(0," + (-y * 0.22) + "px,0) rotate(" + (-y * 0.012) + "deg)";
-      word.style.transform = "translate3d(0," + (y * 0.08) + "px,0)";
-    }
-    fx.push(frame);
+      var wordT = "translate3d(0," + (y * 0.08) + "px,0)";
+      return function () { art.style.setProperty("--p", eased); art.style.transform = artT; word.style.transform = wordT; };
+    });
   }
 
   /* ── phone dock appears once the hero actions scroll away ── */
@@ -643,8 +624,6 @@
   window.addEventListener("resize", placeHeroArt);
   heroLift();
   bandLids();
-  boxReveal();
-  badgeSpin();
   footerCurtain();
   barSettle();
   storyDepth();
