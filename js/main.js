@@ -50,6 +50,38 @@
     return d;
   }
 
+  // Swap a masked drawing for its inline SVG so its strokes can animate.
+  // mode "draw": the lines draw themselves once, when first seen. mode "steam": the steam wisps loop.
+  var svgCache = {};
+  function liveDrawing(holder, name, mode) {
+    if (reduce.matches || !window.fetch || !holder) return;
+    var url = new URL("assets/img/drawings/" + name + ".svg", document.baseURI).href;
+    (svgCache[url] = svgCache[url] || fetch(url).then(function (r) { return r.text(); }))
+      .then(function (txt) {
+        if (!holder.isConnected || holder.classList.contains("is-inline")) return;
+        var box = document.createElement("div"); box.innerHTML = txt;
+        var svg = box.querySelector("svg"); if (!svg) return;
+        var title = svg.querySelector("title"); if (title) title.remove();
+        svg.setAttribute("aria-hidden", "true"); svg.setAttribute("focusable", "false");
+        svg.classList.add("drawing__svg");
+        var wisp = 0;
+        $$("path, ellipse, circle, rect", svg).forEach(function (n, i) {
+          n.setAttribute("pathLength", "1");
+          n.style.setProperty("--k", i);
+          if (n.classList.contains("steam")) n.style.setProperty("--w", wisp++);
+        });
+        holder.classList.add("is-inline", "draw--" + mode);
+        holder.appendChild(svg);
+        if (mode === "draw" && "IntersectionObserver" in window) {
+          var ob = new IntersectionObserver(function (e) {
+            if (e[0].isIntersecting) { holder.classList.add("is-live"); ob.disconnect(); }
+          }, { threshold: 0.35 });
+          ob.observe(holder);
+        } else holder.classList.add("is-live");
+      })
+      .catch(function () {});
+  }
+
   /* ── open / closed ───────────────────────── */
   function status() {
     var now = nowInPR();
@@ -138,7 +170,9 @@
       var img = el("img"); img.src = s.cutout; img.alt = pick(s.name); img.loading = "lazy";
       media.appendChild(img);
     } else {
-      media.appendChild(drawing(s.drawing || "caja", "signature__drawing"));
+      var sd = drawing(s.drawing || "caja", "signature__drawing");
+      media.appendChild(sd);
+      liveDrawing(sd, s.drawing || "caja", "steam");
       if (s.placeholder) media.appendChild(el("span", "tag tag--onbrown", t("tag.photo")));
     }
     wrap.appendChild(media);
@@ -225,10 +259,11 @@
 
     // Mouse drag-to-scroll with the "Desliza" cursor; touch keeps native swiping.
     var fine = window.matchMedia("(hover: hover) and (pointer: fine)");
-    var down = false, startX = 0, startLeft = 0, moved = 0;
+    var down = false, startX = 0, startLeft = 0, moved = 0, lastX = 0, settle = 0;
+    function relax() { track.style.setProperty("--tilt", 0); cursor.style.scale = ""; }
     track.addEventListener("pointerdown", function (e) {
       if (e.pointerType !== "mouse") return;
-      down = true; moved = 0; startX = e.clientX; startLeft = track.scrollLeft;
+      down = true; moved = 0; startX = lastX = e.clientX; startLeft = track.scrollLeft;
       track.classList.add("is-dragging"); rail.classList.add("is-pressed");
     });
     window.addEventListener("pointermove", function (e) {
@@ -240,10 +275,17 @@
       if (!down) return;
       moved = Math.abs(e.clientX - startX);
       track.scrollLeft = startLeft - (e.clientX - startX);
+      if (!reduce.matches) {
+        var vx = e.clientX - lastX; lastX = e.clientX;
+        var sp = Math.min(Math.abs(vx), 40);
+        track.style.setProperty("--tilt", Math.max(-2.5, Math.min(2.5, -vx * 0.2)).toFixed(2));
+        cursor.style.scale = (1 + sp * 0.006).toFixed(3) + " " + (1 - sp * 0.004).toFixed(3);
+        clearTimeout(settle); settle = setTimeout(relax, 90);
+      }
     });
     window.addEventListener("pointerup", function () {
       if (!down) return;
-      down = false; track.classList.remove("is-dragging"); rail.classList.remove("is-pressed");
+      down = false; track.classList.remove("is-dragging"); rail.classList.remove("is-pressed"); relax();
     });
     track.addEventListener("click", function (e) { if (moved > 6) { e.preventDefault(); e.stopPropagation(); } }, true);
     rail.addEventListener("pointerleave", function () { if (!down) rail.classList.remove("is-hover"); });
@@ -275,7 +317,11 @@
         frame.appendChild(img);
       } else {
         frame.classList.add("is-empty");
-        if (p.drawing) frame.appendChild(drawing(p.drawing, "photo__drawing"));
+        if (p.drawing) {
+          var pd = drawing(p.drawing, "photo__drawing");
+          frame.appendChild(pd);
+          liveDrawing(pd, p.drawing, "draw");
+        }
         frame.appendChild(el("span", "photo__label", pick(p.label)));
         frame.appendChild(el("span", "tag", t("tag.photo")));
       }
@@ -289,6 +335,7 @@
     ul.textContent = "";
     B.reviews.forEach(function (r) {
       var li = el("li", "quote reveal");
+      li.style.setProperty("--q", ul.children.length);
       var bq = el("blockquote");
       bq.appendChild(el("p", null, "“" + pick(r.quote) + "”"));
       li.appendChild(bq);
@@ -452,6 +499,19 @@
     });
   }
 
+  // When the reviews stack (phones), the quote nearest the middle of the screen reads strongest.
+  function reviewFocus() {
+    var quotes = function () { return $$(".quote"); };
+    fx.push(function (y, vh) {
+      if (reduce.matches || window.innerWidth > 760) return;
+      quotes().forEach(function (q) {
+        var r = q.getBoundingClientRect();
+        var dist = Math.abs(r.top + r.height / 2 - vh * 0.5) / (vh * 0.45);
+        q.style.setProperty("--focus", (1 - clamp01(dist)).toFixed(3));
+      });
+    });
+  }
+
   // Footer curtain: the page lifts off the big wordmark; its letters rise as it's uncovered.
   function footerCurtain() {
     var foot = $(".footer"), main = $("main"), word = $(".footer__word");
@@ -489,11 +549,12 @@
     numberLines(h);
   }
   function numberLines(h) {
-    var top = null, line = -1;
+    var top = null, line = -1, wi = 0;
     $$(".w", h).forEach(function (w) {
       var tp = w.offsetTop;
       if (top === null || Math.abs(tp - top) > 4) { line++; top = tp; }
       w.style.setProperty("--line", line);
+      w.style.setProperty("--wi", wi++);
     });
     h.style.setProperty("--lines", line + 1);
   }
@@ -587,6 +648,7 @@
   footerCurtain();
   barSettle();
   storyDepth();
+  reviewFocus();
   runFx();
   dock();
   setInterval(renderStatus, 30000);

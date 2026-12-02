@@ -600,3 +600,66 @@ main { position: relative; z-index: 1; background: var(--cream); }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none; }
   .pill { transition: none; }
 }
+
+
+/* ═══ Motion, phase 3 ═══ */
+
+/* Live drawings: the masked image is swapped for inline SVG strokes */
+.drawing.is-inline { background: none; -webkit-mask: none; mask: none; }
+.drawing__svg { display: block; width: 100%; height: 100%; overflow: visible; }
+/* placeholders draw themselves the first time they're seen */
+.draw--draw .drawing__svg * { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
+.draw--draw.is-live .drawing__svg * { animation: draw-in 1.7s cubic-bezier(.45, 0, .2, 1) forwards calc(var(--k, 0) * 110ms); }
+@keyframes draw-in { 0% { stroke-dashoffset: 1; opacity: 0; } 6% { opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 1; } }
+/* the café's steam rises, fades and rises again */
+.draw--steam .steam { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; animation: steam 4.8s ease-in-out infinite calc(var(--w, 0) * .75s); }
+@keyframes steam {
+  0% { stroke-dashoffset: 1; opacity: 0; }
+  12% { opacity: .9; }
+  55% { stroke-dashoffset: 0; opacity: .9; }
+  85%, 100% { stroke-dashoffset: -1; opacity: 0; }
+}
+
+/* Lo más pedido header: the long hairline draws across, then the arrows arrive */
+.js .menu__head.is-armed { transform: none; }
+.js .menu__head.is-armed .rule { transform: scaleX(0); transform-origin: 0 50%; }
+.js .menu__head.is-armed .menu__nav { opacity: 0; }
+.js .menu__head.is-armed.is-in .rule { transform: none; transition: transform 1.3s var(--ease-out) .15s; }
+.js .menu__head.is-armed.is-in .menu__nav { opacity: 1; transition: opacity .6s ease .7s; }
+
+/* Drag: cards lean into the drag a degree or two and settle back */
+.track { --tilt: 0; }
+.card { rotate: calc(var(--tilt) * 1deg); transition: rotate .7s var(--ease-out); }
+.track.is-dragging .card { transition: rotate .18s linear; }
+.js .deal.is-armed.is-in .card {
+  transition: transform 1s var(--ease-out) calc(var(--i, 0) * 70ms), opacity .8s ease calc(var(--i, 0) * 70ms), rotate .7s var(--ease-out);
+}
+.js .deal.is-armed.is-in .track.is-dragging .card { transition: transform 1s var(--ease-out), opacity .8s ease, rotate .18s linear; }
+.drag { transition: opacity .25s, scale .2s var(--ease-out); }
+
+/* Cajas: the heading and pill follow the photo */
+.js .boxes__copy.is-armed.is-in { transition-delay: .25s; }
+
+/* La magia pull line: word by word */
+.js .words.is-armed { transform: none; }
+.words .w__in { display: inline-block; }
+.js .words.is-armed .w__in { opacity: 0; transform: translateY(.35em); }
+.js .words.is-armed.is-in .w__in { opacity: 1; transform: none; transition: opacity .7s ease calc(var(--wi, 0) * 45ms + 200ms), transform .9s var(--ease-out) calc(var(--wi, 0) * 45ms + 200ms); }
+
+/* Reviews: hairline first, then the quote rises, one after another */
+.quote { position: relative; border-top: 0; }
+.quote::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: rgba(36, 22, 15, .35); transform-origin: 0 50%; }
+.js .quote.is-armed { transform: translateY(18px); opacity: .001; }
+.js .quote.is-armed::before { transform: scaleX(0); }
+.js .quote.is-armed.is-in { transform: none; opacity: 1; transition: transform 1s var(--ease-out) calc(var(--q, 0) * 140ms + 250ms), opacity .8s ease calc(var(--q, 0) * 140ms + 250ms); }
+.js .quote.is-armed.is-in::before { transform: none; transition: transform 1s var(--ease-out) calc(var(--q, 0) * 140ms); }
+@media (max-width: 760px) {
+  .quote { opacity: calc(.5 + .5 * var(--focus, 1)); }
+  .js .quote.is-armed.is-in { opacity: calc(.5 + .5 * var(--focus, 1)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .draw--draw .drawing__svg *, .draw--steam .steam { animation: none; stroke-dasharray: none; stroke-dashoffset: 0; opacity: 1; }
+  .card { rotate: none; }
+  .quote { opacity: 1; }
+}
