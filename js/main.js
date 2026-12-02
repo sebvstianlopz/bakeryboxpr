@@ -194,7 +194,9 @@
   function renderFilters() {
     var f = $("#filters");
     f.textContent = "";
-    var cats = [{ id: "all", title: { es: t("menu.all"), en: t("menu.all") } }].concat(B.categories);
+    // only offer filters that have something in them
+    var used = B.categories.filter(function (c) { return B.products.some(function (p) { return p.cat === c.id; }); });
+    var cats = [{ id: "all", title: { es: t("menu.all"), en: t("menu.all") } }].concat(used);
     cats.forEach(function (c) {
       var b = el("button", "chip chip--filter", pick(c.title));
       b.type = "button";
@@ -225,14 +227,21 @@
       li.style.setProperty("--i", i);
       li.style.viewTransitionName = "card-" + B.products.indexOf(p);
       var media = el("div", "card__media");
-      if (p.cutout) {
-        var img = el("img"); img.src = p.cutout; img.alt = pick(p.name); img.loading = "lazy"; img.draggable = false;
-        media.appendChild(img);
+      if (p.photo) {
+        // a normal photo fills the card; no stand
+        media.classList.add("card__media--photo");
+        var ph = el("img", "card__photo"); ph.src = p.photo; ph.alt = pick(p.name); ph.loading = "lazy"; ph.decoding = "async"; ph.draggable = false;
+        media.appendChild(ph);
       } else {
-        media.appendChild(drawing(p.drawing, "card__drawing"));
-        if (p.placeholder) media.appendChild(el("span", "tag", t("tag.sample")));
+        if (p.cutout) {
+          var img = el("img"); img.src = p.cutout; img.alt = pick(p.name); img.loading = "lazy"; img.draggable = false;
+          media.appendChild(img);
+        } else {
+          media.appendChild(drawing(p.drawing, "card__drawing"));
+          if (p.placeholder) media.appendChild(el("span", "tag", t("tag.sample")));
+        }
+        media.appendChild(el("span", "card__plinth"));
       }
-      media.appendChild(el("span", "card__plinth"));
       li.appendChild(media);
       li.appendChild(el("p", "card__name", pick(p.name)));
       li.appendChild(el("p", "card__desc", pick(p.desc)));

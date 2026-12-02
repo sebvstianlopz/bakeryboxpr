@@ -55,6 +55,7 @@ hours, address, phone, instagram, doordash
 |---|---|---|
 | `hero.split` | Done: the split chocolate cake. It joins into one cake at the top and breaks in half as you scroll | Three layers in `assets/img/hero/`, cut from `source.webp` by `cut.py` |
 | `signature.cutout` and each `products[].cutout` | Best sellers, background removed | Transparent PNG, ~1200×1200 |
+| or each `products[].photo` | A normal photo of the item (fills the card) | Photo cropped 4:5, ~720×900 |
 | `boxPhoto.img` | An open assorted box | Photo, ~1600×1200 |
 | `storyPhotos[].img` | Your team, your shop | Photo, 4:5, ~1600px tall |
 

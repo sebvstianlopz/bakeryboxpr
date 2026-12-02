@@ -39,7 +39,8 @@ window.BAKERY = {
 
   // What Google Maps should search for when someone taps "Cómo llegar".
   // Once your business shows up on Google Maps, using its exact name works best.
-  mapsQuery: "Bakery Box PR, Trujillo Alto, Puerto Rico",
+  // (The storefront photo shows the shop in Plaza San Miguel.)
+  mapsQuery: "Bakery Box, Plaza San Miguel, Trujillo Alto, Puerto Rico",
 
   // TODO: phone in international format for the tap-to-call link, and how it should look on screen.
   phone: { tel: "+17870000000", display: "(787) 000-0000" },
@@ -107,35 +108,38 @@ window.BAKERY = {
     { id: "cajas", title: { es: "Cajas", en: "Boxes" } },
   ],
 
-  // "Lo más pedido": the sliding row of products. TODO: your real items and cutouts.
+  // "Lo más pedido": the sliding row of products.
+  // Each product takes one of:
+  //   photo:  a normal photo; it fills the card (crop to 4:5, ~720×900)
+  //   cutout: a transparent PNG; it stands on the little stand
+  //   drawing + placeholder: true  (a sample, until there is a photo)
+  // Filters with no products are hidden automatically.
+  // TODO (owner): confirm the names and descriptions; they were written from the photos.
   products: [
-    { cat: "cafe", drawing: "cafe", cutout: "", placeholder: true,
-      name: { es: "Café con leche", en: "Café con leche" },
-      desc: { es: "Colado fuerte, leche espumosa.", en: "Strong-brewed, with steamed milk." } },
-    { cat: "desayunos", drawing: "mallorca", cutout: "", placeholder: true,
-      name: { es: "Mallorca", en: "Mallorca" },
-      desc: { es: "Suavecita, con azúcar en polvo.", en: "Soft sweet bun, dusted with powdered sugar." } },
-    { cat: "postres", drawing: "quesito", cutout: "", placeholder: true,
-      name: { es: "Quesito", en: "Quesito" },
-      desc: { es: "Hojaldre con queso crema.", en: "Flaky pastry filled with sweet cream cheese." } },
-    { cat: "desayunos", drawing: "croissant", cutout: "", placeholder: true,
-      name: { es: "Croissant", en: "Croissant" },
-      desc: { es: "Mantequilla, capas y paciencia.", en: "Butter, layers and patience." } },
-    { cat: "postres", drawing: "flan", cutout: "", placeholder: true,
-      name: { es: "Flan", en: "Flan" },
-      desc: { es: "Cremoso, con caramelo.", en: "Silky custard under caramel." } },
-    { cat: "cajas", drawing: "caja", cutout: "", placeholder: true,
-      name: { es: "Caja surtida", en: "Assorted box" },
-      desc: { es: "Lo mejor de la vitrina, para compartir.", en: "The best of the case, to share." } },
+    { cat: "desayunos", photo: "assets/img/photos/pancakes-calabaza.jpg",
+      name: { es: "Pancakes de calabaza", en: "Pumpkin pancakes" },
+      desc: { es: "Con nueces, canela y un hilo de glaseado.", en: "With walnuts, cinnamon and a drizzle of icing." } },
+    { cat: "postres", photo: "assets/img/photos/tarta-chocolate-coco.jpg",
+      name: { es: "Tarta de chocolate y coco", en: "Chocolate & coconut mousse tart" },
+      desc: { es: "Mousse en forma de corazón sobre tarta de chocolate.", en: "A heart of mousse on a chocolate tart." } },
+    { cat: "postres", photo: "assets/img/photos/donas.jpg",
+      name: { es: "Donas", en: "Doughnuts" },
+      desc: { es: "Cubiertas a lo grande: chocolate, nueces, cereal y más.", en: "Loaded: chocolate, nuts, cereal and more." } },
+    { cat: "postres", photo: "assets/img/photos/bizcocho-calabaza.jpg",
+      name: { es: "Bizcocho de calabaza", en: "Pumpkin cake" },
+      desc: { es: "Capas suaves con crema batida.", en: "Soft layers with whipped frosting." } },
   ],
 
-  // The open-box photo in the brown "Cajas" band. Normal photo, ~1600×1200.
-  boxPhoto: { img: "", alt: { es: "Una caja surtida abierta", en: "An open assorted box" } },
+  // The photo in the brown "Cajas" band. Normal photo, 4:3.
+  boxPhoto: {
+    img: "assets/img/photos/vitrina.jpg",
+    alt: { es: "Tartaletas, mousses y postres en la vitrina de Bakery Box", en: "Tartlets, mousses and desserts in the Bakery Box display case" },
+  },
 
-  // Two photos for the story section, 4:5, ~1600px tall. TODO: your team and your shop.
+  // Two photos for the story section, 4:5. TODO: a photo of the team (people at work).
   storyPhotos: [
     { img: "", drawing: "gorro", alt: { es: "El equipo de Bakery Box en el obrador", en: "The Bakery Box team at work" }, label: { es: "Foto del equipo", en: "Team photo" } },
-    { img: "", drawing: "tienda", alt: { es: "El local de Bakery Box en Trujillo Alto", en: "The Bakery Box shop in Trujillo Alto" }, label: { es: "Foto del local", en: "Shop photo" } },
+    { img: "assets/img/photos/tienda.jpg", drawing: "tienda", alt: { es: "El letrero de Bakery Box en Plaza San Miguel, Trujillo Alto", en: "The Bakery Box sign at Plaza San Miguel, Trujillo Alto" }, label: { es: "Foto del local", en: "Shop photo" } },
   ],
 
   // TODO: paste three real reviews (Google, Facebook or Instagram) with permission.
