@@ -554,7 +554,7 @@ main { position: relative; z-index: 1; background: var(--cream); }
 
 /* Filter glide (View Transitions): moving cards slide, leaving cards fade and shrink */
 ::view-transition-group(*) { animation-duration: .55s; animation-timing-function: cubic-bezier(.16, 1, .3, 1); }
-::view-transition-old(*):only-child { animation: vt-out .3s ease both; }
+::view-transition-old(*):only-child { animation: vt-out .2s ease both; }
 ::view-transition-new(*):only-child { animation: vt-in .45s cubic-bezier(.16, 1, .3, 1) .08s both; }
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
 @keyframes vt-out { to { opacity: 0; transform: scale(.94); } }
