@@ -177,8 +177,9 @@
   function renderProducts() {
     var track = $("#track");
     track.textContent = "";
-    B.products.filter(function (p) { return activeCat === "all" || p.cat === activeCat; }).forEach(function (p) {
+    B.products.filter(function (p) { return activeCat === "all" || p.cat === activeCat; }).forEach(function (p, i) {
       var li = el("li", "card");
+      li.style.setProperty("--i", i);
       var media = el("div", "card__media");
       if (p.cutout) {
         var img = el("img"); img.src = p.cutout; img.alt = pick(p.name); img.loading = "lazy"; img.draggable = false;
@@ -365,11 +366,119 @@
     if (og) og.content = lang === "en" ? "en_US" : "es_PR";
     renderHero(); renderSignature(); renderFilters(); renderProducts(); renderBox(); renderStory(); renderReviews();
     renderHours(); renderStatus(); renderContact();
+    splitAll();
     observeReveals();
     storage(function (s) { s.setItem("bb-lang", lang); });
   }
 
   /* ── motion ──────────────────────────────── */
+  // One shared scroll loop: every scroll-linked effect registers a function here and
+  // they all run in the same animation frame (reading layout first, then writing CSS vars).
+  var fx = [];
+  var fxQueued = false;
+  function runFx() {
+    fxQueued = false;
+    var y = window.scrollY, vh = window.innerHeight;
+    for (var i = 0; i < fx.length; i++) fx[i](y, vh);
+  }
+  function queueFx() { if (!fxQueued) { fxQueued = true; requestAnimationFrame(runFx); } }
+  window.addEventListener("scroll", queueFx, { passive: true });
+  window.addEventListener("resize", queueFx);
+  function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  // 0 when the element's top is at `from` (fraction of the viewport), 1 when it reaches `to`
+  function travel(el, vh, from, to) { return clamp01((vh * from - el.getBoundingClientRect().top) / (vh * (from - to))); }
+
+  // Brown bands open like a box lid: inset, round-cornered → full width.
+  function bandLids() {
+    var bands = $$(".band--brown");
+    fx.push(function (y, vh) {
+      if (reduce.matches) return;
+      bands.forEach(function (b) { b.style.setProperty("--lid", travel(b, vh, 1, 0.62).toFixed(3)); });
+    });
+  }
+
+  // The box photo is uncovered top-down while the image settles from a slight zoom.
+  function boxReveal() {
+    var photo = $("#box-media");
+    if (!photo) return;
+    fx.push(function (y, vh) {
+      if (reduce.matches) return;
+      var p = travel(photo, vh, 0.95, 0.4);
+      photo.style.setProperty("--open", (1 - Math.pow(1 - p, 3)).toFixed(3));
+    });
+  }
+
+  // The badge idles slowly, spins faster while the page is scrolling, then eases back.
+  function badgeSpin() {
+    var g = $(".badge__spin"), badge = $(".badge");
+    if (!g || !badge || reduce.matches || !("IntersectionObserver" in window)) return;
+    g.classList.add("is-js");
+    var angle = 0, speed = 0, lastY = window.scrollY, visible = false, raf = 0;
+    function loop() {
+      var y = window.scrollY, dy = Math.abs(y - lastY); lastY = y;
+      speed += (Math.min(dy, 60) * 0.045 - speed) * 0.08;    // smoothed, capped
+      angle = (angle + 0.23 + speed) % 360;                   // 0.23°/frame ≈ one turn every 26s at rest
+      g.style.transform = "rotate(" + angle.toFixed(2) + "deg)";
+      raf = visible ? requestAnimationFrame(loop) : 0;
+    }
+    new IntersectionObserver(function (e) {
+      visible = e[0].isIntersecting;
+      if (visible && !raf) { lastY = window.scrollY; raf = requestAnimationFrame(loop); }
+    }).observe(badge);
+  }
+
+  // Footer curtain: the page lifts off the big wordmark; its letters rise as it's uncovered.
+  function footerCurtain() {
+    var foot = $(".footer"), main = $("main"), word = $(".footer__word");
+    if (!foot || !main || !word) return;
+    if (!word.dataset.split) {
+      var text = word.textContent; word.textContent = "";
+      Array.prototype.forEach.call(text, function (ch, i) {
+        if (ch === " ") { word.appendChild(document.createTextNode(" ")); return; }
+        var s = el("span", "ch", ch); s.style.setProperty("--i", i); word.appendChild(s);
+      });
+      word.dataset.split = "1";
+    }
+    fx.push(function (y, vh) {
+      if (reduce.matches) { foot.style.removeProperty("--fp"); return; }
+      var shown = vh - main.getBoundingClientRect().bottom;
+      foot.style.setProperty("--fp", clamp01(shown / Math.max(foot.offsetHeight, 1)).toFixed(3));
+    });
+  }
+
+  // Split a heading into masked words and number their lines, for the "type being set" reveal.
+  function splitWords(h) {
+    if (!h) return;
+    var walker = document.createTreeWalker(h, NodeFilter.SHOW_TEXT), nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function (tn) {
+      if (tn.parentNode.classList && tn.parentNode.classList.contains("w__in")) return;
+      var frag = document.createDocumentFragment();
+      tn.nodeValue.split(/(\s+)/).forEach(function (w) {
+        if (!w) return;
+        if (/^\s+$/.test(w)) { frag.appendChild(document.createTextNode(w)); return; }
+        var o = el("span", "w"); o.appendChild(el("span", "w__in", w)); frag.appendChild(o);
+      });
+      tn.parentNode.replaceChild(frag, tn);
+    });
+    numberLines(h);
+  }
+  function numberLines(h) {
+    var top = null, line = -1;
+    $$(".w", h).forEach(function (w) {
+      var tp = w.offsetTop;
+      if (top === null || Math.abs(tp - top) > 4) { line++; top = tp; }
+      w.style.setProperty("--line", line);
+    });
+    h.style.setProperty("--lines", line + 1);
+  }
+  function splitAll() { $$(".js-split").forEach(splitWords); }
+  var relineTimer = 0;
+  window.addEventListener("resize", function () {
+    clearTimeout(relineTimer);
+    relineTimer = setTimeout(function () { $$(".js-split").forEach(numberLines); }, 150);
+  });
+
   // Sections rise the last few px into place; content is never hidden.
   var io = null;
   function observeReveals() {
@@ -418,8 +527,7 @@
         : "translate3d(0," + (-y * 0.22) + "px,0) rotate(" + (-y * 0.012) + "deg)";
       word.style.transform = "translate3d(0," + (y * 0.08) + "px,0)";
     }
-    window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
-    frame();
+    fx.push(frame);
   }
 
   /* ── phone dock appears once the hero actions scroll away ── */
@@ -448,6 +556,11 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeHeroArt);
   window.addEventListener("resize", placeHeroArt);
   heroLift();
+  bandLids();
+  boxReveal();
+  badgeSpin();
+  footerCurtain();
+  runFx();
   dock();
   setInterval(renderStatus, 30000);
   document.addEventListener("visibilitychange", function () { if (!document.hidden) renderStatus(); });
